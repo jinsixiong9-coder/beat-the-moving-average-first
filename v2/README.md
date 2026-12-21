@@ -6,6 +6,14 @@ The original 32-entry paper and archive are unchanged. Work on the private
 **1 ns cross-protein ATLAS `M9_L1` vs `W1` on the locked subset** is primary;
 all other contrasts, including the old-panel comparison, are exploratory.
 
+**This run is sealed.** Its single protected assessment is complete. To check the
+existing results, use the setup below, mount the original Drive, and go directly
+to [Recreate the tables without fitting](#recreate-the-tables-without-fitting).
+Do not restart the pipeline or create a second holdout. The stage list documents
+how the original run was produced. Only saved-forecast checks are appropriate
+for the closed release. The code checkout alone has no raw trajectories or
+per-origin predictions; a full audit needs the corresponding private Drive.
+
 ## Start a private GPU runtime
 
 1. In a **private Colab notebook**, select a GPU runtime (the reference preflight
@@ -42,7 +50,7 @@ all other contrasts, including the old-panel comparison, are exploratory.
    audits. See [DATASETS.md](DATASETS.md) and [LICENSE](LICENSE) for simulation
    details and data reuse terms.
 
-## Execution and resume
+## Original execution and resume
 
 Use `python -u` from the repository root on Colab. For a long run, start the
 command once as a subprocess with both stdout and stderr redirected to a
@@ -70,7 +78,7 @@ old outputs into a new run. Logs record UTC, revision, GPU, CUDA, torch and
 package-list digest. If runtime loss leaves a stage without a finish timestamp,
 that interval is reported as incomplete rather than estimated as zero.
 
-### Unlock once
+### Original single-release procedure
 
 Wait for all exploratory work and `prelock_audit` to pass. Do not use open or
 published comparison scores to change **any** frozen setting. Refresh the
@@ -117,10 +125,11 @@ fold ranges, and checks full-precision numeric cells (absolute tolerance
 `1e-6`, in Å for MAE; counts exact). In a published-split table the fold range is
 blank, not zero. `legacy32` reflects archived **scores**, not re-inference from
 saved per-origin predictions; the old format does not contain every forecast.
-`--legacy-only` recomputes aggregates for old Tables 1–9 (`short`, `main`,
-`split`, `extended`, `loss`, `raw`, `state`, `mse`, `l1`) and checks their actual
-printed rounding. It leaves the historical tree unchanged. The new full-
-precision summary CSVs are the numerical references for the v2 manuscript.
+`--legacy-only` recomputes the original Tables 1–6 and A1–A3 from archived
+scores and checks their printed rounding; the table keys, in order, are
+`short`, `main`, `split`, `extended`, `loss`, `raw`, `state`, `mse`, `l1`.
+It leaves the historical tree unchanged. The new full-precision summary CSVs
+are the numerical references for the v2 manuscript.
 
 Keep raw data, signals, fits, forecasts, entry-level score tables, figures and
 logs on Drive. Only the four aggregate tables go into `v2/results/`. See
@@ -134,3 +143,34 @@ The published split is **not estimable** on the fixed cohort: none of its 82
 test chains is in the sample. Its nonlocked role counts are 89/2/0; no
 `published` score rows should appear. The absence is intentional. See the
 [decision log](DECISIONS.md) for class coverage, provenance and overlap counts.
+
+### Reading the four committed summaries
+
+The results are direct copies of the verified numerical references on Drive,
+not hand-edited manuscript cells. From the repository root in Colab, **one**
+`python -u v2/check_all.py` compares every row in all four files and the Drive
+entry table, then checks the original manuscript. For quick inspection only:
+
+| Question | File and row selection |
+|---|---|
+| Sole primary estimate | [primary.csv](results/primary.csv); identical to `analysis=primary` in `native.csv` |
+| Transfer on ATLAS, including loss, history and baseline controls (original Tables 4–6) | [native.csv](results/native.csv), `panel=legacy32`, `open` or `locked`; `ps=100`, `1000` or `5000` |
+| Reduced temporal overlap | [sparse.csv](results/sparse.csv), `stride=1001`; 9 origins per replica, computed from the same native forecasts |
+| Direct external application with ATLAS-only training | [matched_grid.csv](results/matched_grid.csv), `panel=matched` (24 open ATLAS chains) or `external` (150 mdCATH domains); `ps=1000` or `5000` |
+
+`Hold` is persistence. `VAR`, `M`, `P` are the direct linear, MLP and T+
+models; `DVAR`, `M0`, `P0` are differences-only variants. `Long` is the
+validation-selected single window, `Equal` the uniform average, `Mix4` the
+four-scale control, `W1` and `W2` the nine-scale smoothed absolute- and
+squared-error simplex fits. `M9` and `P9` use nine-scale summaries;
+`_L1` denotes absolute rather than squared loss, `P9_log` uses log-width
+positions, and `M_raw501` reads raw chronological deviations. `Mean12`
+includes the current sample; on the 1 ns grid its look-back is 11 ns, not
+110 ps. The matched grid uses ATLAS-only refits with six outputs.
+
+`mean_gain_pct` averages the paired within-entry percentage reductions,
+not the ratio of `mae_A` to `reference_mae_A`. Positive values favor `model`.
+The min/max of `fold0`–`fold3` show heterogeneity, **not** confidence limits.
+For `external`, average MAE over the four fits per domain and method before
+taking the ratio. See [DECISIONS.md](DECISIONS.md) for topology overlap and
+why the public test comparison is absent.
