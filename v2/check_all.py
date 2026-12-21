@@ -7,13 +7,13 @@ Missing values and NaN never compare equal. Reference publication is a separate 
 import argparse
 import csv
 import math
-import re
 from collections import defaultdict
 
 import numpy as np
 
 from common import CFG, HERE, REPO, ROOT, ensure, git, read, run, save, save_csv, sha
 from design import NATIVE, arms, checked_split, distances, mode
+from legacy_audit import check_printed
 from predict import (
     RELEASE,
     SETTINGS,
@@ -304,56 +304,13 @@ def check_legacy(summary):
                 abs(r[key] - float(old[orig])) <= TOL,
                 f"archive discrepancy {m}/{b}/{h}/{orig}",
             )
-    tex = (REPO / "paper/main.tex").read_text()
 
-    def lines(tag):
-        part = tex.split("\\mt{t:" + tag + "}", 1)[1].split("\\bottomrule", 1)[0]
-        return [
-            line
-            for line in part.splitlines()
-            if "&" in line and re.search(r"[+\-]?\d+\.\d{2,}", line)
-        ]
 
-    def printed(row):
-        return [float(x) for x in re.findall(r"[+\-]?\d+\.\d{2,}", row)]
-
-    hs = [100, 1000, 5000]
-
-    def get(m, b, col):
-        return [rows[m, b, h][col] for h in hs]
-
-    def rounded(a, b, n):
-        ensure(
-            len(a) == len(b)
-            and all(f"{x:.{n}f}" == f"{y:.{n}f}" for x, y in zip(a, b)),
-            f"printed {n}-digit mismatch: {a} vs {b}",
-        )
-
-    models = ["Mean12", "VAR", "DVAR", "M", "M0", "P", "P0", "Long", "W2", "M9", "P9"]
-    for row, m in zip(lines("extended"), models, strict=True):
-        rounded(
-            printed(row)[-3:], get(m, "W2" if m == "Mean12" else "Mean12", "mae_A"), 5
-        )
-    loss = [
-        ("M9", "W2"),
-        ("P9", "W2"),
-        ("M9_L1", "W2"),
-        ("P9_L1", "W2"),
-        ("W1", "W2"),
-        ("M9_L1", "W1"),
-        ("P9_L1", "W1"),
-    ]
-    for row, (m, b) in zip(lines("loss"), loss, strict=True):
-        rounded(printed(row), get(m, b, "mean_gain_pct"), 2)
-        ensure(
-            [int(x) for x in re.findall(r"\((\d+)\)", row)] == get(m, b, "wins"),
-            "printed wins mismatch",
-        )
-    for row, m in zip(
-        lines("raw"), ["M_raw501", "P9_log", "M9_L1", "P9_L1", "W1"], strict=True
-    ):
-        rounded(printed(row)[:3], get(m, "W2", "mae_A"), 5)
-        rounded(printed(row)[3:], get(m, "W2", "mean_gain_pct"), 2)
+def legacy_audit():
+    check_legacy(summarize(list(legacy_rows())))
+    result = check_printed()
+    print("PASS historical tables", result, flush=True)
+    return result
 
 
 def reconstruct(locked, independent):
@@ -439,6 +396,7 @@ def audit(locked, require_repo=False):
             gaps["paper/" + name] = compare(tables[name], HERE / "results" / name)
     result = dict(
         status="verified",
+        history=legacy_audit(),
         revision=git("rev-parse", "HEAD"),
         split=split_hash(),
         manifest_digest=digest(encode(mh)),
@@ -466,6 +424,14 @@ if __name__ == "__main__":
         action="store_true",
         help="independent check before copying numerical paper tables to Git",
     )
+    parser.add_argument(
+        "--legacy-only",
+        action="store_true",
+        help="read-only check of the nine historical printed tables",
+    )
     args = parser.parse_args()
     with run("check_all"):
-        audit(True, not args.drive_only)
+        if args.legacy_only:
+            legacy_audit()
+        else:
+            audit(True, not args.drive_only)

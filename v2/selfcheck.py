@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from check_all import check_legacy, compare, legacy_rows, summarize
+from check_all import compare, legacy_audit
 from cohort import Reject, parse, project, quotas
 from common import ROOT, ensure, save_csv
 from design import SEEDS, examples, grid, inputs
@@ -87,7 +87,7 @@ def selfcheck():
         for absolute in (True, False):
             weights, _ = simplex(e["s"], e["y"][:, 0] - e["level"], absolute)
             ensure(weights.min() >= 0 and abs(weights.sum() - 1) < 1e-10, "simplex")
-    check_legacy(summarize(list(legacy_rows())))
+    legacy_audit()
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
         p = Path(tmp) / "tolerance.csv"
         save_csv(p, [dict(mae_A=1.0)])
