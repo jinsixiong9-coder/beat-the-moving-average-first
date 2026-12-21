@@ -126,3 +126,11 @@ Keep raw data, signals, fits, forecasts, entry-level score tables, figures and
 logs on Drive. Only the four aggregate tables go into `v2/results/`. See
 [CITATION.cff](CITATION.cff) for manuscript attribution. This workflow does not
 publish the repository or deposit results in a public archive.
+
+### Coverage in this run
+
+The strict split contains 96 development, 24 open, and 30 locked entries.
+The published split is **not estimable** on the fixed cohort: none of its 82
+test chains is in the sample. Its nonlocked role counts are 89/2/0; no
+`published` score rows should appear. The absence is intentional. See the
+[decision log](DECISIONS.md) for class coverage, provenance and overlap counts.
