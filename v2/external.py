@@ -11,6 +11,8 @@ from common import CFG, META, ROOT, ensure, fetch, read, save, sha
 from splits import mmseqs
 
 DIR = ROOT / "sources/mdcath"
+REVISION = "5e3ed8aec62b689e01751db16275fdcdbc39e47f"
+INDEX_SHA = "7f35d1c93a3c215859fbb401854d9e113ac670bccd45e1438d4be4abbbe3aa77"
 AA = dict(
     zip(
         "ALA CYS ASP GLU PHE GLY HIS ILE LYS LEU MET ASN PRO GLN ARG SER THR VAL TRP TYR".split(),
@@ -34,16 +36,7 @@ AA.update(
 
 def snapshot():
     p = META / "mdcath_release.json"
-    if not p.exists():
-        import requests
-
-        r = requests.get(
-            "https://huggingface.co/api/datasets/" + CFG["mdcath_repo"], timeout=60
-        )
-        r.raise_for_status()
-        rev = r.json()["sha"]
-        ensure(re.fullmatch("[0-9a-f]{40}", rev), "unversioned mdCATH source")
-        save(p, dict(repo=CFG["mdcath_repo"], revision=rev))
+    save(p, dict(repo=CFG["mdcath_repo"], revision=REVISION))
     return (
         "https://huggingface.co/datasets/"
         + CFG["mdcath_repo"]
@@ -76,7 +69,7 @@ def annotations():
 
 def plan(base, atlas):
     dst = DIR / "mdcath_source.h5"
-    rec = fetch(base + dst.name, dst, kind="h5")
+    rec = fetch(base + dst.name, dst, kind="h5", expected=INDEX_SHA)
     ensure(sha(dst) == rec["sha256"], "changed mdCATH index")
     pdbs = {k[:4].lower() for k in atlas}
     eligible = []

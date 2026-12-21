@@ -1,10 +1,54 @@
 """Drive-only figures and accounting. Never add a forecast or a plot to Git."""
 
-from collections import Counter
+from collections import Counter, defaultdict
+from datetime import datetime
 from io import BytesIO
 
 from check_all import csvrows
 from common import META, ROOT, ensure, put, read, save, sha
+
+
+def stage_time(logs):
+    """Union UTC intervals on the one attached runtime; concurrent audits count once."""
+    spans = defaultdict(list)
+    by_stage = Counter()
+    incomplete = []
+    for r in logs:
+        if not r.get("gpu"):
+            continue
+        if not r.get("finished"):
+            if r["stage"] != "report":
+                incomplete.append([r["stage"], r["started"]])
+            continue
+        a, b = (datetime.fromisoformat(r[x]) for x in ("started", "finished"))
+        ensure(a.tzinfo and b.tzinfo and b >= a, "invalid UTC log interval")
+        spans[r["gpu"]].append((a, b))
+        by_stage[r["stage"]] += (b - a).total_seconds()
+
+    def union(items):
+        end = None
+        seconds = 0.0
+        for a, b in sorted(items):
+            if end is None or a >= end:
+                seconds += (b - a).total_seconds()
+            elif b > end:
+                seconds += (b - end).total_seconds()
+            end = b if end is None else max(b, end)
+        return seconds
+
+    fit_stages = {"primary", "explore", "public", "coarse"}
+    return dict(
+        gpu_attached_stage_seconds={k: union(v) for k, v in spans.items()},
+        per_stage_seconds_before_deduplication=dict(by_stage),
+        fit_and_open_prediction_stage_seconds=sum(by_stage[k] for k in fit_stages),
+        incomplete_logs=sorted(incomplete),
+        note=(
+            "Union of finished UTC intervals per GPU model on the single Colab runtime, "
+            "including logged interruptions and concurrent audits. Training stages also "
+            "include selection, I/O and open prediction. Excludes gaps, unclosed logs, "
+            "provisioning and current reporting. Not active CUDA time or billing units."
+        ),
+    )
 
 
 def report():
@@ -16,10 +60,6 @@ def report():
         all(sha(base / n) == h for n, h in done["tables"].items()), "unverified tables"
     )
     logs = [read(p) for p in (ROOT / "logs").glob("*.json")]
-    wall = Counter()
-    for r in logs:
-        if r.get("gpu") and "wall_seconds" in r:
-            wall[r["gpu"]] += r["wall_seconds"]
     split = read(META / "split.json")
     sample = read(META / "sampling.json")
     ext = read(META / "mdcath.json")
@@ -37,11 +77,7 @@ def report():
         md_topology_status=dict(
             Counter(str(x["overlap"]) for x in ext["entries"].values())
         ),
-        gpu_attached_stage_seconds=dict(wall),
-        incomplete_logs=sum(
-            "wall_seconds" not in r and r["stage"] != "report" for r in logs
-        ),
-        note="Measured stage wall time on GPU runtimes through the audit, not an invoice, allocation lifetime or active CUDA-kernel time.",
+        **stage_time(logs),
         release=read(ROOT / "release/started.json"),
         finished=read(ROOT / "release/completed.json")["utc"],
     )

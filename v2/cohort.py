@@ -72,7 +72,11 @@ def quotas(strata, n):
 
 def catalogue():
     dest = ROOT / "sources/atlas/catalogue.tsv"
-    src = fetch(CFG["atlas_catalog"], dest)
+    src = fetch(
+        CFG["atlas_catalog"],
+        dest,
+        expected="844c52cbc829fb3a47bf91ecaa4209cc00be689c7ea401c814091ca68fb6ebe6",
+    )
     ensure(sha(dest) == src["sha256"], "catalogue has changed")
     with (REPO / "analysis/legacy/panel.csv").open(newline="") as f:
         old = {r["PDB"] for r in csv.DictReader(f)}
