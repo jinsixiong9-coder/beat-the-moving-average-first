@@ -1,0 +1,47 @@
+{
+  "PDB": "7rsa_A",
+  "url": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/7rsa_A",
+  "zip_sha256": "abcf28d272dc0dbd5babb6db95bf9c4c250a5eaa9f45d75b209abe8762d508c8",
+  "length": 124,
+  "name": "Ribonuclease pancreatic",
+  "UniProt": "P61823",
+  "organism": "B. taurus",
+  "replicas": [
+    {
+      "xtc": "7rsa_A_prod_R1_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 2.7996765109962065,
+      "chain_max": 4.106461837285485,
+      "xtc_sha256": "d35095216afc52914aa065b67f027c704aa4085f89e5320ffc4d0437d32f5d93"
+    },
+    {
+      "xtc": "7rsa_A_prod_R2_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 2.804090096536394,
+      "chain_max": 4.147240460432534,
+      "xtc_sha256": "3de0d4e4d2d4c8a6184d0c746e13f0b163e8945b862f59187aad8749113a90c7"
+    },
+    {
+      "xtc": "7rsa_A_prod_R3_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 2.7748218043853647,
+      "chain_max": 4.107850103437928,
+      "xtc_sha256": "311343878b9f9f814f00f90433da868bdc8e52de4f399288bbbb5087414dc80e"
+    }
+  ],
+  "blocks": [
+    42,
+    41,
+    41
+  ],
+  "series_sha256": "e58ccd6f6c4f3bcd3baad64e15c65c12bb21808066674024f21ebe04d851d6f2"
+}

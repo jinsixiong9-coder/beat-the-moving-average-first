@@ -1,0 +1,7 @@
+# Preserve original CRLF and snapshot digests when checking out the archive.
+analysis/legacy/** -text
+*.csv -text
+*.npz binary
+*.zip binary
+*.pdf binary
+*.png binary

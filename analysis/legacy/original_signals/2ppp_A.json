@@ -1,0 +1,47 @@
+{
+  "PDB": "2ppp_A",
+  "url": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/2ppp_A",
+  "zip_sha256": "df1f6b486579b7c2e9997398cfb3ef70d5f6c747ad091d03357ed887a318bef9",
+  "length": 107,
+  "name": "Peptidyl-prolyl cis-trans isomerase FKBP1A",
+  "UniProt": "P62942",
+  "organism": "H. sapiens",
+  "replicas": [
+    {
+      "xtc": "2ppp_A_prod_R1_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.549111046817612,
+      "chain_max": 4.116071027770026,
+      "xtc_sha256": "27eacba051e7f1de0d706241fad36fdd875d3af8ffdc125e5f141e52035300a8"
+    },
+    {
+      "xtc": "2ppp_A_prod_R2_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.5480848952146444,
+      "chain_max": 4.131824738963183,
+      "xtc_sha256": "6cd55128d0f25d290fe35c9c3ea9d4a219b3004346b3b3dcc43c534fd961e250"
+    },
+    {
+      "xtc": "2ppp_A_prod_R3_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.5612975756206393,
+      "chain_max": 4.131145249674004,
+      "xtc_sha256": "aedf982d1944a046fbbc15cc7cd5f1f210a4364ec52073aa46faa4f7d7753434"
+    }
+  ],
+  "blocks": [
+    36,
+    36,
+    35
+  ],
+  "series_sha256": "d29ddcb8ff5f9a9747d53c76d9508e6d5ff0e5e7f1f1896a18159e26b24414b7"
+}

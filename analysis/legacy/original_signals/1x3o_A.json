@@ -1,0 +1,47 @@
+{
+  "PDB": "1x3o_A",
+  "url": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/1x3o_A",
+  "zip_sha256": "7f2e46a5c0e6dd1d14f61a906e530f2ba5e9099e3da995183d029d1a34943863",
+  "length": 80,
+  "name": "Acyl carrier protein",
+  "UniProt": "Q5SL79",
+  "organism": "T. thermophilus",
+  "replicas": [
+    {
+      "xtc": "1x3o_A_prod_R1_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.569391220535381,
+      "chain_max": 4.126615143242352,
+      "xtc_sha256": "b4a3baca19e0cb0364db22e5a24d1c4e3e7c7291abbd10e5c06a98075d389169"
+    },
+    {
+      "xtc": "1x3o_A_prod_R2_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.566022505336001,
+      "chain_max": 4.142236639302873,
+      "xtc_sha256": "7a5ffc4a065360997999257a8aef03b6fc43eef6264a815dbeb79fd474fd4f29"
+    },
+    {
+      "xtc": "1x3o_A_prod_R3_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.4989408715619943,
+      "chain_max": 4.1194622853830065,
+      "xtc_sha256": "ee9e1ef1e31a72da8898e9e77d244fdfd3ce7d5a6890d8e42a56dcd362cf19f9"
+    }
+  ],
+  "blocks": [
+    27,
+    27,
+    26
+  ],
+  "series_sha256": "c68d20b8c8e48b7de99a1d1af5ef9744d5bc0c0f6b4fb34fcb840dd4946cc2e7"
+}

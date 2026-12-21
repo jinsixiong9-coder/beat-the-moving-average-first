@@ -1,0 +1,47 @@
+{
+  "PDB": "1yu5_X",
+  "url": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/1yu5_X",
+  "zip_sha256": "30aec179e01bfe6a034056ff7ba1a235b696e67ed02b62b0d1fd1f8cb7c2716a",
+  "length": 67,
+  "name": "Villin-1",
+  "UniProt": "P02640",
+  "organism": "G. gallus",
+  "replicas": [
+    {
+      "xtc": "1yu5_X_prod_R1_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.559054634839035,
+      "chain_max": 4.131812196509517,
+      "xtc_sha256": "15a43f4608d6308e650075691f3d11316a74207df0b5ddd07cdfbb219fe15eda"
+    },
+    {
+      "xtc": "1yu5_X_prod_R2_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.5714832543389154,
+      "chain_max": 4.1473208070298995,
+      "xtc_sha256": "a9afccbf29c96074e03b22d38e12b9720321ad8b40d92ff27cce032a5a3e291a"
+    },
+    {
+      "xtc": "1yu5_X_prod_R3_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.5710716104659,
+      "chain_max": 4.131698870927007,
+      "xtc_sha256": "9828a3768d4b1968d5459847f6c7a2ef63551e03bcafd3b7367d8a808e29e994"
+    }
+  ],
+  "blocks": [
+    23,
+    22,
+    22
+  ],
+  "series_sha256": "8c71248c264ab5a4efcb1e02c199379733bb6d6ca8773be7c4f079a7a037c2f2"
+}

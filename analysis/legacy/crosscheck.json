@@ -1,0 +1,12 @@
+{
+  "1nh2_B": {
+    "n_values": 90000,
+    "max_error_A": 3.197442310920451e-14,
+    "zip_sha256": "14722d4a0c4014a81b3150a94e66b26950b8ea16ea5373bbf3975671238ef120"
+  },
+  "5dje_B": {
+    "n_values": 90000,
+    "max_error_A": 5.684341886080802e-14,
+    "zip_sha256": "ad9dc3f2db917c711cb5142422f3d44531c7a58f1d11ed0ca2dabacf5e77f087"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "PDB": "5pal_A",
+  "url": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/5pal_A",
+  "zip_sha256": "3b366984836cbb74d078e56b89305084716be40463c5ee907c23340ce101df0b",
+  "length": 109,
+  "name": "Parvalbumin alpha",
+  "UniProt": "P30563",
+  "organism": "T. semifasciata",
+  "replicas": [
+    {
+      "xtc": "5pal_A_prod_R1_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.5795211334716623,
+      "chain_max": 4.1100264597913565,
+      "xtc_sha256": "5740ebec6b8fc72f5b2ee7f12e29c772045fa5791e2d4be0d42a24ed34bf890d"
+    },
+    {
+      "xtc": "5pal_A_prod_R2_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.573643215433081,
+      "chain_max": 4.124425020258654,
+      "xtc_sha256": "45bb42b63f3b0fefa060279f475572953ca07ceb274c720b183af1e7945148c5"
+    },
+    {
+      "xtc": "5pal_A_prod_R3_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.5448917839898293,
+      "chain_max": 4.1193184564936125,
+      "xtc_sha256": "38550f78c8e97accf6fc1325bf8e6b15235a9ec4b24078115ed01726fce2ee5c"
+    }
+  ],
+  "blocks": [
+    37,
+    36,
+    36
+  ],
+  "series_sha256": "b51cfa5d45c1cccc1b3e4c72e4f9039c4d780a3f8a6b5a754ecac1ad8fbe8a49"
+}

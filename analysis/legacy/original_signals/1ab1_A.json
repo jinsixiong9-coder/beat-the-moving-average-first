@@ -1,0 +1,47 @@
+{
+  "PDB": "1ab1_A",
+  "url": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/1ab1_A",
+  "zip_sha256": "bbd83adfcc32b132487ca984963d7eb4ae5c33eedb5e5e05d168d0142acbaaf2",
+  "length": 46,
+  "name": "Crambin",
+  "UniProt": "P01542",
+  "organism": "C. hispanica subsp. abyssinica",
+  "replicas": [
+    {
+      "xtc": "1ab1_A_prod_R1_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.573569539556305,
+      "chain_max": 4.142949452229441,
+      "xtc_sha256": "4e6140950161e0e6864f785988f1466da947170ed6d567d793bba85557df9e7c"
+    },
+    {
+      "xtc": "1ab1_A_prod_R2_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.5802607243490114,
+      "chain_max": 4.122578935664952,
+      "xtc_sha256": "bb69ba63e1acc2af7f7e586841be5f6cfa6e3d7a6266c321ee3ead9032464ec4"
+    },
+    {
+      "xtc": "1ab1_A_prod_R3_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.5409057604715723,
+      "chain_max": 4.186222777194113,
+      "xtc_sha256": "d73b57519c106ba0827a3496fc8dd477628934cb145fad00e29b09b305229c0e"
+    }
+  ],
+  "blocks": [
+    16,
+    15,
+    15
+  ],
+  "series_sha256": "7f45b00d2d8bf4c5000be811bab6abec0bf059502b8b198a040fb87f83f90396"
+}

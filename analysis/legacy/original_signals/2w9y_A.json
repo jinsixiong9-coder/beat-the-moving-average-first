@@ -1,0 +1,47 @@
+{
+  "PDB": "2w9y_A",
+  "url": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/2w9y_A",
+  "zip_sha256": "ff5234087fe7e456dc3517e58c61c1c81085ad8124324f38153729ddf53b4116",
+  "length": 140,
+  "name": "Fatty Acid/Retinol binding protein",
+  "UniProt": "Q9TZ51",
+  "organism": "C. elegans",
+  "replicas": [
+    {
+      "xtc": "2w9y_A_prod_R1_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.546029177199951,
+      "chain_max": 4.113211988599968,
+      "xtc_sha256": "7c4c0403415115793dd2001707b52449404bcb8dc9076be95f7b0d6442d6909a"
+    },
+    {
+      "xtc": "2w9y_A_prod_R2_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.569561983723809,
+      "chain_max": 4.128321446965116,
+      "xtc_sha256": "81409c09f1741afa8d9236445eb713853c1c4ddff3a22c25a89b63f01cf62542"
+    },
+    {
+      "xtc": "2w9y_A_prod_R3_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.5499836737875716,
+      "chain_max": 4.1891367438089855,
+      "xtc_sha256": "4d0afd32c70448859bbf008929d0145bb7ebd94e6925664d58a738536d62b930"
+    }
+  ],
+  "blocks": [
+    47,
+    47,
+    46
+  ],
+  "series_sha256": "c548ae8288d214530192c2742da53f8097366663e5aa01ddb80347bace5a79ee"
+}

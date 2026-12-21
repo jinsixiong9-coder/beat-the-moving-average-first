@@ -1,0 +1,47 @@
+{
+  "PDB": "1cuo_A",
+  "url": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/1cuo_A",
+  "zip_sha256": "713f258df2dcec5f3036e5d435f2bd21d88a00128146a94f36d2beb66e29f8c7",
+  "length": 129,
+  "name": "Azurin iso-2",
+  "UniProt": "P12335",
+  "organism": "M. sp.",
+  "replicas": [
+    {
+      "xtc": "1cuo_A_prod_R1_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.5272389358826013,
+      "chain_max": 4.150598454140309,
+      "xtc_sha256": "f70849ec8966a95c979f67afe4d9d973ed2fe9c1d987689bdb3c643dd5692108"
+    },
+    {
+      "xtc": "1cuo_A_prod_R2_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.551815286632229,
+      "chain_max": 4.176247313368168,
+      "xtc_sha256": "e53d185a4ad93b0ab92ea161613d6092d7a965c513053c0e706cba5513c4bd2c"
+    },
+    {
+      "xtc": "1cuo_A_prod_R3_fit.xtc",
+      "frames": 10001,
+      "time_first": 0.0,
+      "time_last": 100000.0,
+      "used": 10000,
+      "chain_min": 3.5182082436128868,
+      "chain_max": 4.115590305042604,
+      "xtc_sha256": "a17870904b0b4cbaf2db0679283e028b616d6852f34f103919f8ae1aedbb8367"
+    }
+  ],
+  "blocks": [
+    43,
+    43,
+    43
+  ],
+  "series_sha256": "addc92fe1847a515da00a0e1ffca6daa52f43abe4908d548514f0820bcf1abf9"
+}

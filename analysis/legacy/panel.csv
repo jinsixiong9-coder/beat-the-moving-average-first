@@ -1,0 +1,33 @@
+cohort,bin,PDB,length,UniProt,UniProt_entry,organism,protein_name,non_redundant_protein
+new,50-74,1nh2_B,53,P32773,TOA1_YEAST,S. cerevisiae,Transcription initiation factor IIA large subunit,True
+new,50-74,4jqu_B,54,P38428,CUE1_YEAST,S. cerevisiae,Coupling of ubiquitin conjugation to ER degradation protein 1,True
+new,50-74,4aqr_D,57,Q9LF79,ACA8_ARATH,A. thaliana,"Calcium-transporting ATPase 8, plasma membrane-type",True
+new,50-74,3mcb_B,58,P20290,BTF3_HUMAN,H. sapiens,Transcription factor BTF3,True
+new,50-74,1bxy_A,60,P74909,RL30_THETH,T. thermophilus,50S ribosomal protein L30,True
+new,50-74,4zmk_A,71,P79005,TAZ1_SCHPO,S. pombe,Telomere length regulator taz1,True
+new,75-94,5jx1_A,75,Q15691,MARE1_HUMAN,H. sapiens,Microtubule-associated protein RP/EB family member 1,True
+new,75-94,4zya_A,77,O43776,SYNC_HUMAN,H. sapiens,"Asparagine--tRNA ligase, cytoplasmic",True
+new,75-94,3bpj_B,80,O75822,EIF3J_HUMAN,H. sapiens,Eukaryotic translation initiation factor 3 subunit J,True
+new,75-94,4ytw_C,81,O60200,MDM35_YEAST,S. cerevisiae,Mitochondrial distribution and morphology protein 35,True
+new,75-94,2y1y_A,90,P02511,CRYAB_HUMAN,H. sapiens,Alpha-crystallin B chain,True
+new,75-94,4xqm_A,94,Q9USH8,GLU2B_SCHPO,S. pombe,Glucosidase 2 subunit beta,True
+new,95-114,3mhs_B,96,Q6WNK7,SUS1_YEAST,S. cerevisiae,Transcription and mRNA export factor SUS1,True
+new,95-114,3onj_A,97,Q04338,VTI1_YEAST,S. cerevisiae,t-SNARE VTI1,True
+new,95-114,1tov_A,98,Q20728,TBCB_CAEEL,C. elegans,Tubulin-specific chaperone B,True
+new,95-114,1puc_A,105,P08463,CKS1_SCHPO,S. pombe,Cyclin-dependent kinases regulatory subunit,True
+new,95-114,2qsa_A,109,Q17433,DNJ2_CAEEL,C. elegans,DnaJ homolog dnj-2,True
+new,95-114,3cyi_A,110,Q9BYN0,SRXN1_HUMAN,H. sapiens,Sulfiredoxin-1,True
+new,115-140,3mxz_A,116,O04350,TBCA_ARATH,A. thaliana,Tubulin-folding cofactor A,True
+new,115-140,6jpt_A,122,Q9BT73,PSMG3_HUMAN,H. sapiens,Proteasome assembly chaperone 3,True
+new,115-140,3klr_A,125,P20821,GCSH_BOVIN,B. taurus,"Glycine cleavage system H protein, mitochondrial",True
+new,115-140,2w0g_A,129,Q16543,CDC37_HUMAN,H. sapiens,Hsp90 co-chaperone Cdc37,True
+new,115-140,4zds_B,134,O24606,EIN3_ARATH,A. thaliana,Protein ETHYLENE INSENSITIVE 3,True
+new,115-140,5dje_B,140,P32527,ZUO1_YEAST,S. cerevisiae,Zuotin,True
+old,,1ab1_A,46,P01542,CRAM_CRAAB,C. hispanica subsp. abyssinica,Crambin,True
+old,,1yu5_X,67,P02640,VILI_CHICK,G. gallus,Villin-1,True
+old,,1x3o_A,80,Q5SL79,ACP_THET8,T. thermophilus,Acyl carrier protein,False
+old,,2ppp_A,107,P62942,FKB1A_HUMAN,H. sapiens,Peptidyl-prolyl cis-trans isomerase FKBP1A,False
+old,,5pal_A,109,P30563,PRVA_TRISE,T. semifasciata,Parvalbumin alpha,True
+old,,7rsa_A,124,P61823,RNAS1_BOVIN,B. taurus,Ribonuclease pancreatic,False
+old,,1cuo_A,129,P12335,AZUR2_METJ,M. sp.,Azurin iso-2,True
+old,,2w9y_A,140,Q9TZ51,Q9TZ51_CAEEL,C. elegans,Fatty Acid/Retinol binding protein,True
