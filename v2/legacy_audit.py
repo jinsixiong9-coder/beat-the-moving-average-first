@@ -117,7 +117,7 @@ class Printed:
             numeric = fields[int(table == "loss")]
             if not re.match(r"\s*\$?[+\-]?\d", numeric):
                 continue
-            if line.startswith(("Model &", "Horizon &", "Candidate &")):
+            if line.startswith(("Model &", "Method &", "Horizon &", "Candidate &")):
                 continue
             raw = (
                 "&".join(fields).split(r"\\", 1)[0].replace(",", "")
