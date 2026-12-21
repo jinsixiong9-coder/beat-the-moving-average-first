@@ -1,0 +1,21 @@
+# Data sources and comparability
+
+| | ATLAS, standard release | mdCATH external panel |
+|---|---|---|
+| Units | Single simulated protein chains; 2024-11-18 release, excluding the historical 32; annotated and QC-passing subset | CATH 4.2.0 domains; only 320 K and all five replicas (IDs 0–4); quality/length screen and ATLAS overlap screen in `PROTOCOL.md` |
+| Molecular dynamics engine | GROMACS 2019.4 | ACEMD |
+| Force field | CHARMM36m (July 2020 release) | CHARMM22* |
+| Temperature analyzed | 300 K | 320 K (other available temperatures are not analyzed) |
+| Production integration step | 2 fs | 4 fs |
+| Stored cadence | 10 ps; require 10,001 frames from 0 through 100 ns in each of three replicas, drop the zero frame | Nominally 1 ns; require at least 101 stored snapshots in each of five replicas, then use rows 1–100 (zero-based) |
+| Raw coordinate length unit | XTC in nm, convert to Å before projection | HDF5 `coords` in Å |
+| Official distribution | [ATLAS downloads/API](https://www.dsimb.inserm.fr/ATLAS/download.html); standard `ATLAS` collection rather than Chameleon/DPF | [Authors' Hugging Face dataset](https://huggingface.co/datasets/compsciencelab/mdCATH); `mdcath_source.h5` for the index, `data/mdcath_dataset_<domain>.h5` for each domain |
+| Dataset terms | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) per the official dataset card |
+
+ATLAS simulation protocol: Y. Vander Meersche et al., *Nucleic Acids Research* **52**, D384–D392 (2024), DOI [10.1093/nar/gkad1084](https://doi.org/10.1093/nar/gkad1084). Production was in explicit TIP3P solvent under NPT with three 100 ns replicas. The projected coordinates are those of the publisher's fitted trajectories, with no additional fitting or periodic wrapping. The data catalogue contains 1,938 entries at this pinned release, not necessarily 1,938 mutually independent proteins. The ordered exclusions and allocation are in `DECISIONS.md`; the catalog receipt includes the exact URL, byte size, SHA-256 and UTC stamp.
+
+mdCATH method: A. Mirarchi, T. Giorgino and G. De Fabritiis, *Scientific Data* **11**, 1299 (2024), DOI [10.1038/s41597-024-04140-z](https://doi.org/10.1038/s41597-024-04140-z). The publisher chose CATH S20 domains and simulated five replicas at each of five temperatures. The pipeline pins the dataset revision in `manifests/mdcath_release.json`. HDF5 files are distributed by domain (including temperatures not used here); the projection only reads 320 K `coords`. The [dataset generator](https://github.com/compsciencelab/mdCATH/tree/main/generator) bounds the interpretation of cadence: stored frames may be filtered by the publisher; where raw integration timestamps are not available, the analysis uses the **nominal** 1 ns spacing of successive stored snapshots, not proof of uninterrupted physical time. First stored snapshot is not assumed to be simulation time zero. If topology labels cannot be verified, classify overlap as unknown, not absent.
+
+**Shared task.** Split Cα atoms in sequence order into contiguous thirds with NumPy `array_split`, compute unweighted geometric centroids, and store AB, BC and AC distances in Å. These are reduced scalar observables, not whole conformations. Downsample ATLAS to 1, 2, …, 100 ns without interpolation. Use identical physical look-backs and 1/5 ns nominal forecasts on the two grids. The coarser ATLAS experiment changes the window spans from the native analysis; it is not an isolated effect of stride. Differing protein coverage, temperature, force field, history length, dynamics engine, initial conditions, and any mdCATH frame filtering limit causal interpretations. There is no mdCATH-based selection, tuning, or normalization. The same ATLAS-trained fits score both 1 ns-grid evaluations.
+
+**Attribution.** ATLAS: Y. Vander Meersche, G. Cretin, A. Gheeraert, J.-C. Gelly and T. Galochkina, as cited above. mdCATH: A. Mirarchi, T. Giorgino and G. De Fabritiis, as cited above. Changes: subset the trajectories, remove the first stored snapshot, take three Cα-centroid distances, and where stated subsample ATLAS or truncate the analyzed mdCATH segments. See [LICENSE](LICENSE) for scope and downstream attribution.

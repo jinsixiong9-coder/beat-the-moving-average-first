@@ -1,0 +1,30 @@
+DATA LICENSE AND REUSE NOTICE — Beat the Moving Average First, v2
+
+ATLAS materials are licensed by their providers under the Creative Commons
+Attribution-NonCommercial 4.0 International license (CC BY-NC 4.0):
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+Credit: Yann Vander Meersche, Gabriel Cretin, Aline Gheeraert, Jean-Christophe
+Gelly and Tatiana Galochkina, ATLAS: protein flexibility description from
+atomistic molecular dynamics simulations, Nucleic Acids Research 52,
+D384–D392, https://doi.org/10.1093/nar/gkad1084.
+Source: https://www.dsimb.inserm.fr/ATLAS/.
+
+Retain the source credit and license link, indicate the changes, and preserve
+the noncommercial limitation when using or sharing ATLAS-derived data. Changes
+for this study: selection/exclusions, time-zero removal, C-alpha centroid
+projection, and, where indicated, downsampling to a 1 ns grid. No endorsement
+by the providers is implied.
+
+The mdCATH dataset is supplied under Creative Commons Attribution 4.0
+International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/legalcode.
+Credit: Antonio Mirarchi, Toni Giorgino and Gianni De Fabritiis, Scientific Data 11, 1299 (2024),
+https://doi.org/10.1038/s41597-024-04140-z.
+Source: https://huggingface.co/datasets/compsciencelab/mdCATH.
+Changes: selection of the 320 K replicas and eligible domains, restriction to
+100 stored snapshots after the first, and projection to three distances.
+
+These are data terms, not an open-source grant for this repository. No new
+license is granted here for the author's code, text, weights, or manuscript.
+Third-party files are subject to their own original terms. Nothing in this
+notice makes the repository or its Drive results public.
