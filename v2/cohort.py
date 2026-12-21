@@ -139,6 +139,39 @@ def atom_map(pdb, expected=None):
     )
 
 
+def check_sequence(item, residues):
+    # Three-letter CHARMM histidine/cysteine variants have the same one-letter identity.
+    codes = dict(
+        zip(
+            "ALA CYS ASP GLU PHE GLY HIS ILE LYS LEU MET ASN PRO GLN ARG SER THR VAL TRP TYR".split(),
+            "ACDEFGHIKLMNPQRSTVWY",
+            strict=True,
+        )
+    )
+    codes.update(
+        HSD="H",
+        HSE="H",
+        HSP="H",
+        HID="H",
+        HIE="H",
+        HIP="H",
+        CYX="C",
+        CYM="C",
+        ASH="D",
+        GLH="E",
+        LYN="K",
+    )
+    unknown = set(residues) - codes.keys()
+    ensure(
+        not unknown,
+        f"Inspect ATLAS PDB residue labels in {item['id']}: {sorted(unknown)}",
+    )
+    check(
+        "".join(codes[r] for r in residues) == item["sequence"],
+        "PDB/catalogue sequence mismatch",
+    )
+
+
 def project(points):
     points = np.asarray(points, dtype=np.float64)
     check(np.isfinite(points).all(), "nonfinite coordinates")
@@ -166,7 +199,8 @@ def atlas_signal(archive, item):
 
         pdb = z.read(member(k + ".pdb"))
         hashes["pdb"] = digest(pdb)
-        n, ca, _ = atom_map(pdb, item["length"])
+        n, ca, residues = atom_map(pdb, item["length"])
+        check_sequence(item, residues)
         for rep in [1, 2, 3]:
             name = f"{k}_prod_R{rep}_fit.xtc"
             xtc = Path(tmp) / "run.xtc"
@@ -214,7 +248,28 @@ def acquire(item):
     done = META / "atlas_qc" / (k + ".json")
     if done.exists():
         rec = read(done)
+        ensure(
+            all(rec.get(field) == value for field, value in item.items()),
+            "stale ATLAS QC record",
+        )
         if "signal" in rec:
+            # Early receipts may predate the explicit sequence identity check. Recheck
+            # their PDB member (not the forecast) without overwriting any saved result.
+            if not rec.get("sequence_verified"):
+                with zipfile.ZipFile(ROOT / "sources/atlas" / (k + ".zip")) as z:
+                    pdb = z.read(
+                        next(
+                            name
+                            for name in z.namelist()
+                            if name.split("/")[-1] == k + ".pdb"
+                        )
+                    )
+                ensure(digest(pdb) == rec["members"]["pdb"], "changed coordinates")
+                try:
+                    check_sequence(item, atom_map(pdb, item["length"])[2])
+                except Reject as exc:
+                    return dict(item, source=rec["source"], rejected=str(exc))
+                rec["sequence_verified"] = True
             ensure(
                 rec["signal"] == sha(ROOT / "signals/atlas" / (k + ".npy")),
                 f"changed signal {k}",
@@ -225,7 +280,9 @@ def acquire(item):
     rec = dict(item, source=source)
     try:
         d, hashes = atlas_signal(dst, item)
-        rec.update(signal=store_signal("atlas", k, d), members=hashes)
+        rec.update(
+            signal=store_signal("atlas", k, d), members=hashes, sequence_verified=True
+        )
     except Reject as exc:
         rec["rejected"] = str(exc)
     save(done, rec)
@@ -238,12 +295,14 @@ def sample():
     accepted = {}
     rejected = {}
     # Never replace a timeout or allocate a place by download completion order.
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    # Four single-stream transfers, no segmentation. Results are consumed in
+    # rank order. Submit only guaranteed slots and refill only after hard failures.
+    with ThreadPoolExecutor(max_workers=4) as pool:
         for c in sorted(plan["quotas"], key=int):
             remaining = plan["quotas"][c]
             pending = iter(plan["ranked"][c])
             while remaining:
-                batch = [next(pending, None) for _ in range(min(2, remaining))]
+                batch = [next(pending, None) for _ in range(remaining)]
                 ensure(None not in batch, "stratum exhausted: " + c)
                 for rec in pool.map(acquire, batch):
                     if "rejected" in rec:
@@ -252,10 +311,10 @@ def sample():
                         accepted[rec["id"]] = rec
                         remaining -= 1
                         print("accepted", len(accepted), "/", CFG["n"], flush=True)
-                ensure(
-                    len(rejected) < 4 or accepted,
-                    "check ATLAS file conventions before continuing QC",
-                )
+                    ensure(
+                        len(rejected) < 4 or accepted,
+                        "check ATLAS file conventions before continuing QC",
+                    )
     ensure(len(accepted) == CFG["n"], "panel size")
     save(
         META / "atlas.json",
