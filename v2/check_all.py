@@ -385,7 +385,21 @@ def write_tables(locked):
 
 def audit(locked, require_repo=False):
     from common import digest, encode
+    from evidence import atlas_evidence, external_evidence, validation_replay
 
+    metadata = dict(atlas=atlas_evidence(), external=external_evidence())
+    if not locked:
+        ensure(not (RELEASE / "started.json").exists(), "prelock audit after unlock")
+        validation = validation_replay()
+        frozen_inputs = digest(encode(inventory()))
+    else:
+        pre = read(ROOT / "audit/prelock.json")
+        ensure(pre["metadata"] == metadata, "cohort evidence changed")
+        validation = pre[
+            "validation"
+        ]  # No new forecasts after release, even on validation.
+        frozen_inputs = digest(encode(read(RELEASE / "freeze.json")["inputs"]))
+        ensure(frozen_inputs == pre["inventory_digest"], "post-audit input mutation")
     tables, mh = reconstruct(locked, True)
     stage = "final" if locked else "prelock"
     dest = ROOT / "tables" / stage
@@ -396,6 +410,9 @@ def audit(locked, require_repo=False):
             gaps["paper/" + name] = compare(tables[name], HERE / "results" / name)
     result = dict(
         status="verified",
+        validation=validation,
+        metadata=metadata,
+        inventory_digest=frozen_inputs,
         history=legacy_audit(),
         revision=git("rev-parse", "HEAD"),
         split=split_hash(),

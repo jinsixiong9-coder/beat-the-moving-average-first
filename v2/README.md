@@ -86,6 +86,12 @@ without a matching completed forecast indicates uncertain execution. The code
 fails closed; do not remove the claim, reset the state, change the holdout, or
 invoke a second evaluation. After completion use the saved-forecast audit only.
 
+Before unlock, [evidence.py](evidence.py) checks the sampled prefixes and
+published role membership, the mdCATH screen, optimizer bounds and selected
+window widths. It also replays each saved neural checkpoint **on its original
+validation fold only** and checks the saved validation score. No parameter is
+updated. Release requires the complete input inventory to match this audit.
+
 ## Recreate the tables without fitting
 
 The report stage first reconstructs the Drive tables from saved forecasts.

@@ -259,6 +259,11 @@ def release(info):
         "prelock audit must pass on current revision",
     )
     inventory_now = inventory()
+    ensure(
+        digest(encode(inventory_now)) == pre["inventory_digest"]
+        and pre["validation"]["counts"]["seed_checkpoints"] > 0,
+        "prelock evidence does not match current inputs",
+    )
     pre_manifests = {
         str(folder_for(lab, q, k).relative_to(ROOT)): sha(
             folder_for(lab, q, k) / "manifest.json"
