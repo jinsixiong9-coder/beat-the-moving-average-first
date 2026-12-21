@@ -1,0 +1,6 @@
+# Offline table and plot checks, Python 3.12.16 (reference CPU environment).
+numpy==2.5.5
+scipy==1.18.1
+reportlab==5.1.3
+biopython==1.89
+# Training only: PyTorch 2.16.0 (CPU), or see tables/gpu.json for the Colab stack.

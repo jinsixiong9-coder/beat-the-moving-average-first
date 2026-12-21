@@ -1,0 +1,7 @@
+{
+  "device": "NVIDIA L4",
+  "eps_A": 1e-06,
+  "worst_training_bound_A": 1.2383319060530302e-06,
+  "scipy": "1.16.3",
+  "torch": "2.14.1+cu130"
+}

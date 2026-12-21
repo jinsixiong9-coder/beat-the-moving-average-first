@@ -1,0 +1,6 @@
+{
+  "colab_input_sha256": "90e4d4ba27384ce3c72a9bf57952dc8c63576dcb9be42c75d991485d4bad0d3f",
+  "gpu_output_inner_sha256": "afc5b2f9457a00bbc49a7e769642385f5803a769428c9836493b6a6704cc4b93",
+  "gpu_output_including_lad_sha256": "b209e5516bd9efb9fe6c5c1cf04be300c1120100d13f4914bd7150f517f6ed32",
+  "description": "Transport receipts, not reproducible build IDs. Unpacked results are included. Original handover and new files are enumerated separately in handover_sha256.csv and gpu.json."
+}
