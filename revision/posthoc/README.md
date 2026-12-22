@@ -42,3 +42,15 @@ python -B -u revision/posthoc/run_l4.py --a "$A_RESULTS" \
 Local control-flow tests: `python -B -m unittest discover -s revision/posthoc -p 'test_*.py'`. They do not train or perform inference.
 
 For an independent, read-only arithmetic and integrity check of a finished archive, with no GPU or model loading, run `python -B revision/posthoc/verify_results.py --a "$A_RESULTS" --out "$L4_RESULTS"`. This checks the checkpoint file hashes, recomputes all 180 gains from the 12-chain MAE records using a different reduction, and reconstructs every range classification.
+
+## Aggregate records and later component bootstrap
+
+[results/locked_cpu](results/locked_cpu) and [results/L4](results/L4) contain the two aggregate reports and their original receipts. A deletion row identifies the omitted **training** chain and summarizes all 12 test cases. The receipts also identify private files by digest. Test-level CSVs, forecast arrays, inputs and checkpoints are not included.
+
+After seeing the locked results, we added a **separate post hoc** 95% percentile interval. It is not part of the frozen plan. With the original private `locked30.csv` produced by [check_sealed.py](../verification/code/check_sealed.py), run:
+
+```sh
+python -B revision/posthoc/bootstrap_locked.py /private/path/locked30.csv
+```
+
+The script checks the file digest and recomputes the 30 ensemble gains from MAEs. The component labels follow the archived split's filtered order, not a sort by size or fold. Each of 20,000 draws samples 21 components with replacement (`default_rng(20261222)`) and repeats **all** chains in each sampled component, including repeated draws. Divide by the number of chains in that draw, which can vary. The 2.5th and 97.5th percentiles use linear interpolation. Compare stdout with [bootstrap.json](results/locked_cpu/bootstrap.json). No model selection, inference or retraining is involved. Public panel summaries alone cannot reproduce this interval.

@@ -1,0 +1,22 @@
+{
+  "analysis": "post hoc, after inspection of the locked results; fixed fits",
+  "contrast": "locked M9_L1 ensemble vs W1, native grid, 1000 ps, stride 1",
+  "scores_sha256": "a2f4e3827175a0e75e832aac4662157897330f5436dc698fda4be454cc1edce8",
+  "numpy": "2.5.5",
+  "generator": "numpy.random.default_rng (PCG64)",
+  "seed": 20261222,
+  "resamples": 20000,
+  "components_per_draw": 21,
+  "resampling": "whole components with replacement in G01-G21 order; mean over drawn chains with multiplicity",
+  "n": 30,
+  "wins": 27,
+  "ties": 0,
+  "mae_A": 0.2868509472093946,
+  "reference_mae_A": 0.28768219891507596,
+  "mean_gain_pct": 0.3276448683996096,
+  "median_gain_pct": 0.3177051958522137,
+  "percentile_method": "linear",
+  "p2.5_pct": 0.2064194600285784,
+  "p97.5_pct": 0.438657261132619,
+  "retrained": false
+}
