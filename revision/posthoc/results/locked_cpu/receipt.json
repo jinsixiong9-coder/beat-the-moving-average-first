@@ -1,0 +1,53 @@
+{
+  "analysis": "posthoc_locked_cpu",
+  "cpu_only": true,
+  "files_sha256": {
+    "per_chain.csv": "994c026cd0442793f9f1f4631cf4d39a24ca653054cd875c1936b09f9d30feb6",
+    "summary.csv": "25f0405b2869ba180ffd1557d1d4740ef7825933002554404dd51c70695d2ec7"
+  },
+  "fold_counts": [
+    8,
+    8,
+    7,
+    7
+  ],
+  "horizon_ps": 1000,
+  "numpy": "2.5.5",
+  "original_release_git": "6f2ca31f82ce1a7f1c0013e23cb03075bbe3fc11",
+  "pinned_v2": "9168826613190387605e8a0fcd454a2b951a649f",
+  "plan_commit": "d14b8f15c2faa60fcc3b09d3218d85006d8441f1",
+  "plan_sha256": "db168ec124afa9e9943bea949dcb8c2c3134b86520643d0f135e7f6b9e1046cd",
+  "positive_single_seed_mean_gains": 3,
+  "python": "3.15.2",
+  "release_completed_sha256": "4cb1c62bc812dfec700f986096ac6f26935832fccea48a6d4522425e62ca3d01",
+  "release_freeze_sha256": "a86deaeaf2ef891098de4a1f9105fc3b925bd111dd5e89f40b807a16d3b4a59d",
+  "reproduced": {
+    "fold0": 0.3302227411131689,
+    "fold1": 0.3484248972968271,
+    "fold2": 0.4846778092804617,
+    "fold3": 0.14391718282072657,
+    "mae_A": 0.2868509472093946,
+    "mean_gain_pct": 0.3276448683996096,
+    "median_gain_pct": 0.3177051958522137,
+    "model": "ensemble",
+    "n": 30,
+    "reference_mae_A": 0.28768219891507596,
+    "ties": 0,
+    "wins": 27
+  },
+  "scorer_sha256": "0977c8cb0c7ef682b58e0cdcdd5e25d4ed76f527ea884c6ec000d0301e93881f",
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "split_sha256": "075af83acec7cb2e56d083f4d086b7c44c3a65abd75743b960a9526460f96854",
+  "status": "ensemble_reproduced_and_seeds_scored",
+  "stride": 1,
+  "tolerance_absolute": 1e-10,
+  "utc": "2026-12-22T07:28:11.622154+00:00",
+  "v2_scoring_sha256": "774c527c98b0743def467a7abe72f32fa806842fa8f75a5529174a1c699ccaee",
+  "validation_selection": "learning rate and epoch selected by ensemble validation error",
+  "verified_chain_manifests": 30,
+  "verified_forecasts": 120
+}

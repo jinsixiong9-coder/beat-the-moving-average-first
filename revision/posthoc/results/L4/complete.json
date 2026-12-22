@@ -1,0 +1,41 @@
+{
+  "environment": {
+    "capability": [
+      8,
+      9
+    ],
+    "cuda": "13.0",
+    "cudnn": 92400,
+    "cudnn_tf32": false,
+    "deterministic": true,
+    "driver": "580.82.07",
+    "env": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "gpu": "NVIDIA L4",
+    "matmul_tf32": false,
+    "numba": "0.64.0",
+    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "requests": "2.34.2",
+    "scipy": "1.16.3",
+    "torch": "2.14.1+cu130",
+    "torch_threads": 2
+  },
+  "files_sha256": {
+    "by_chain.csv": "e0fd07c2dd269dc914fca1518720d5e11f3b0c524591cb718deb2d3f5b14aeff",
+    "deletions.csv": "e6a47125c460540b96cf88b20504a95c53a79c3c47c89d35d9090126d59ae388",
+    "fits.csv": "981fcf7e70ab0c92d417f99bb2cfda97fa2e7f503a8e5cf2b198635ce245e72f",
+    "outside.csv": "ac33a193d5ab55d70eb24034f28c772ec52516e9d29c54f0223452cffa651ea3",
+    "paper_differences.csv": "77588a60a0b49c223fbbc1f554e9066bf187e08b60487854e5f151db0a1bd94a",
+    "ranges.csv": "f77f334c1b551fd598c6e8260fd673ff5e25aada7cf5f4a938f78b84df50f631"
+  },
+  "fit_freeze_sha256": "57fd2f824e92fd6012110f4c0ec633f670c9c0b55d26d32e82306382a278b0c3",
+  "max_absolute_mae_discrepancy": 2.609024107869118e-15,
+  "status": "complete_posthoc_l4",
+  "utc": "2026-12-22T08:12:39.537546+00:00",
+  "validated_maes": 3240
+}
