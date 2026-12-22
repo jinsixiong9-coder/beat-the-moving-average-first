@@ -1,0 +1,6 @@
+\begin{thebibliography}{3}
+\setlength{\itemsep}{1.7pt}\setlength{\parskip}{0pt}
+\bibitem{attention} A. Vaswani, N. Shazeer, N. Parmar, et al. Attention is all you need. \emph{Adv. Neural Inf. Process. Syst.} 30 (2017). \href{https://arxiv.org/abs/1706.03762}{arXiv:1706.03762}.
+\bibitem{best} R. B. Best, G. Hummer and W. A. Eaton. Native contacts determine protein folding mechanisms in atomistic simulations. \emph{Proc. Natl. Acad. Sci. USA} 110, 17874--17879 (2013). \doi{10.1073/pnas.1311599110}.
+\bibitem{mdtraj} R. T. McGibbon, K. A. Beauchamp, M. P. Harrigan, et al. MDTraj: A modern open library for the analysis of molecular dynamics trajectories. \emph{Biophys. J.} 109, 1528--1532 (2015). \doi{10.1016/j.bpj.2015.08.015}.
+\end{thebibliography}

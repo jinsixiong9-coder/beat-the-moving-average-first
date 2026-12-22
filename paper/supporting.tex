@@ -1,0 +1,162 @@
+% !TeX program = pdflatex
+% Compile three times with pdflatex -no-shell-escape -halt-on-error supporting.tex
+\input{preamble.tex}
+\hypersetup{pdftitle={Supporting Information: Beat the Moving Average First}}
+\renewcommand{\thepage}{S\arabic{page}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\thispagestyle{first}
+{\sffamily\bfseries\small\color{teal}SUPPORTING INFORMATION\par}
+\vspace{2pt}{\color{teal}\hrule height1.1pt}\vspace{9pt}
+{\sffamily\bfseries\color{ink}\fontsize{20}{23}\selectfont Beat the Moving Average First:\par}
+{\sffamily\bfseries\color{ink}\fontsize{14}{17}\selectfont Benchmarking Protein Distance and Contact Forecasts\par}
+\lead{Aaron Wu}\enspace\textcolor{faint}{/}\enspace Independent researcher
+
+\section{Historical evidence and the complete method comparison}\label{hist}
+\subsection{How the prospective comparison arose}
+The earlier study used eight pilot entries and 24 hand-selected entries. Its original prespecified contrast compared a small Transformer (T+) with an MLP at 100~ps, training on one trajectory per entry. T+ gained $-1.20$\% (2/24 wins). Against persistence the MLP gained $+11.36$\%, but against Mean12 it gained $+1.13$\%. Removing the absolute level from the trainable inputs yielded gains over Mean12 of $+2.12$\% and $+2.19$\% for the MLP and T+, respectively. With two trajectories for refitting, the full models gained $+2.28$\% and $+2.22$\%; the checkpoint procedure also changed. This was a within-protein task, not the later cross-protein test.
+
+\lead{Window leakage and time order.} In an earlier diagnostic on all 96 trajectories, random interleaving within the second half placed 99.76\% of test targets in training histories. At fixed test starts, ordinary least squares achieved 0.28273~\ang{} versus 0.29694~\ang{} for Mean12. Training instead on first-half windows gave 0.31336~\ang. Buffering contiguous blocks removed direct overlap but still allowed later training data for interior test blocks. These designs also change temporal separation, so the differences are not causal estimates of leakage.
+
+\lead{Historical transfer.} In four groups of eight entries, one group was tested, the next validated and the other two trained. At 1~ns, the absolute-loss MLP gained $+0.373$\% over W2 and $-0.066$\% over W1. Both loss checks were added after seeing earlier scores. Historical MAEs differing by less than $10^{-10}$~\ang{} were treated as ties. This observation motivated the single prospective comparison in the main study; the original 32 cases are not a second locked sample.
+
+\subsection{Reading the method inventory}\label{fulltable}
+Table~\ref{tab:all} includes the 19 native methods and all nine matched-grid methods. Direct linear regression uses an intercept and all 12 lag positions, parameterized by the current level and the 11 deviations or by deviations alone ($\Delta$). Short MLPs and Transformers use the same representations. T+ uses two pre-normalized attention blocks, two heads, width 16, feed-forward width 41, no dropout and centered position encoding \cite{attention}. The log-width variant replaces the rank encoding of active scales. The raw-history MLP receives the 500 preceding deviations in chronological order (1,500 scalars). The four-scale simplex fits squared error at widths 1, 3, 6 and 12. The single validation-selected width minimizes MAE separately at each horizon, preferring narrower ties.
+
+\subsection{Model and representation controls}
+At 1~ns the squared-loss nine-scale MLP gained $+0.008$\% over W1 (15 wins), and the absolute-loss nine-scale Transformer gained $+0.361$\% (27 wins). Neither was the primary model. With 501 raw frames the squared-loss MLP had higher MAE than W1 by $0.935$\% (2 wins). Input size and parameter count also changed (Table~\ref{tab:all}).
+
+\newpage
+\mt{tab:all}{Mean per-unit absolute errors for the complete comparison (\ang)}
+{\ttab\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}\toprule
+&&\multicolumn{3}{c}{Locked ATLAS, 30 chains}&\multicolumn{2}{c}{mdCATH, 150 domains}\\\cmidrule(lr){3-5}\cmidrule(l){6-7}
+Method & Code &0.1 ns&1 ns&5 ns&1 ns&5 ns\\\midrule
+\tableinput tables/models.tex \bottomrule
+\end{tabular*}\par}
+\fnote{Bold identifies the primary pair of errors, not the best method. Dashes indicate methods outside the matched-grid protocol. Networks without an explicit loss label use squared error. T+ is a small Transformer, not a molecular generator. Each column compares forecasts at common origins; columns do not define a common cross-dataset difficulty scale.}
+
+\section{Paired-observable protocol and results}\label{protocol}
+\lead{Screen.} The frozen ATLAS catalogue and the no-replacement sampling record identified the previous 182 IDs. We traversed eligible candidates in hash order (\texttt{20261222:obs:} and chain ID). We used a deterministic global alignment scoring matches $+2$, mismatches $-1$ and gaps $-2$, breaking ties diagonal, up, left. We rejected at least 30\% identity among paired columns if at least 80\% of each sequence was paired. Among 1,618 retained comparisons meeting coverage, the maximum identity was 29.94\%. This screen differs from MMseqs2. Missing historical annotations limit the exclusions.
+
+\lead{Allocation.} The original roles repeated train, train, train, validation, test, test in ranked order. The two extra rotations tested zero-based positions $\{0,1\}$ and $\{2,3\}$ modulo six, validating on 5 and 1, respectively. The three test sizes were 12, 13 and 12. In each rotation the remaining positions trained the model. The first test predictions were reused, not recomputed, in the rotating summary. All three observables used the same roles, with separate fits.
+
+\lead{Extraction.} The ATLAS analysis archives contained 1,001 frames per replica at 100~ps. We retained 100 through 99,900~ps (999 frames), checked consecutive C$\alpha$ distances between 2.4 and 5~\ang{}, and used zero-based origins 50--948. For P, ties in proximity to 8~\ang{} after rounding to ten decimals were resolved by residue indices. Q was multiplied by ten for fitting and returned to fraction units for scoring. The flattened MLP input starts with four zero vectors, followed by eight active scales. The earlier nine-scale MLP achieves the same order by moving the last, zero-valued slot ahead of the other eleven before flattening.
+
+\lead{Original optimization audit.} The largest W1 certificate across the three paired-observable splits was $1.30\times10^{-6}$ in fitting units. Two subsequent Q deletion fits initially missed the $3\times10^{-6}$ bound. Before scoring the deletions, we tightened the solver stopping tolerance from $10^{-14}$ to $10^{-15}$ for those fits only. Both passed the unchanged bound ($1.36\times10^{-6}$ and $1.33\times10^{-6}$). We did not relax the acceptance criterion or change the model grid.
+
+\newpage
+\subsection{Observable definitions and paired results}
+Centroid distances average over segments. To check whether that choice drove the result, we measured three observables on the same additional chains and forecast origins. The plan followed inspection of the preceding studies. It was fixed before scoring this secondary sample, not before the original research began.
+
+\lead{Sample.} We excluded the 182 previous ATLAS chains. We required 45--200 residues, one annotated topology and a known UniProt accession, and rejected shared PDB IDs, known topologies, accessions and detected sequence matches against the previous panels or an earlier selected chain. Only 37 of the intended 96 chains were available under this greedy screen. We did not relax it. All 111 replicas passed quality checks. The original split assigned 19 training, 6 validation and 12 test chains. After learning the count but before fitting, we specified two additional rotations to score every chain out of sample once (the allocation above).
+
+\lead{Definitions.} C denotes the three centroid distances. P denotes three C$\alpha$ pair distances: among pairs separated by at least 12 sequence positions, we greedily selected disjoint pairs closest to 8~\ang{} in the supplied starting structure. Their starting distances ranged from 7.91 to 12.19~\ang; they need not be contacts. For Q, we tracked the fraction of starting contacts present at each frame (separation $\geq 6$ positions, distance $\leq 8$~\ang; SI Section~S5). This hard-cutoff proxy permits re-formation and differs from smooth native-contact measures \cite{best}. It is not a folding probability.
+
+\graphic{targets}
+\fc{fig:obs}{\lead{Each point is one chain at 1 ns.} Filled points are the original test cases, repeated unchanged in the 37-chain summary. Open circles come from the two additional fits. Vertical offsets separate points; only horizontal position encodes gain. The columns report means, not additional tests. \plotcredit}
+
+\mt{tab:paired}{Same test chains and same network predictions against three references, 1 ns}
+{\ttab\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}\toprule
+Panel & Target & MLP MAE & W1 MAE & vs.\ Mean12 & vs.\ W2 & vs.\ W1 & MLP wins$^*$\\\midrule
+\tableinput tables/targets.tex \bottomrule
+\end{tabular*}\par}
+\fnote{MAEs are in \ang{} for C and P and in raw fraction units for Q. Gains are percentages. $^*$Number of chains on which the \emph{MLP beats W1}. The rotating summary uses overlapping training sets.}
+
+The 12-chain mean gain for C was positive (Figure~\ref{fig:obs}, Table~\ref{tab:paired}) although the MLP's mean MAE was higher, illustrating the weighting difference in Eqs.~(1)--(2) of the main text. For Q, every chain favored the MLP over W1, but just four favored it over W2. Thus matching the loss did not always make the comparator harder to beat. The paired Q-minus-C difference fell from $+0.776$ percentage points in the 12 chains to $+0.052$ across all 37. Neither a stable target ordering nor a general advantage for contact predictions follows from the first split.
+
+\newpage
+\section{Training-deletion details}
+\subsection{Original analysis (before the L4 control)}
+Q has a chain-specific denominator. The 37 starting structures contained 1 to 441 reference contacts (median 178). One training chain, \cid, had only one. Its fraction was binary, whereas the original 12 test chains each had at least 54 contacts. This prompted a \emph{post hoc} test of training sensitivity, distinct from deleting a case when scoring.
+
+We omitted each of the 19 training chains in turn, kept the six validation and 12 test chains fixed, and refitted the joint MLP, W1 and W2 for each observable. Each MLP repeated the full validation search on the original grid; both smoothers were refitted at 1~ns. We froze all 57 observable-by-deletion fits before computing their test errors. These fits share almost all their data and are not independent experiments.
+
+\graphic{influence}
+\fc{fig:inf}{\lead{Training sensitivity at fixed test composition.} (A) Each dot or cross gives a mean gain over W1 on the same 12 test chains after a refit. Diamonds show the original fits. Vertical offsets separate marks. (B) Omitting the single-contact chain changed the W1 weight on the 51-frame mean from less than 0.00001 to 0.284. Weights describe mixtures of nested windows, not independent contributions. \plotcredit}
+
+\mt{tab:influence}{Deleting one test chain versus refitting without one training chain}
+{\ttab\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}\toprule
+& Ref. & Original & Test deletion range & Refit range & Refit median & Positive\\\midrule
+\tableinput tables/influence.tex \bottomrule
+\end{tabular*}\par}
+\fnote{All entries except counts are mean gains (\%) or summaries of those means. Test deletions retain 11 cases and both original models. Refits use 18 training cases and retain all 12 test cases. Positive counts refer to refits, not chains.}
+
+Without \cid{} in training (Table~\ref{tab:influence}), the Q gain over W1 changed from $+0.892$\% (12 wins) to $-0.213$\% (0 wins). One reversal was nearly a tie. Both methods improved on average. The MLP's MAE fell from 0.019515 to 0.019457, but W1's fell further, from 0.019670 to 0.019410. Changing only W1 gave $-0.441$\%; changing only the MLP gave $+1.116$\%. This does not isolate a causal effect of contact count: omission changes the sample and potentially the selected checkpoint.
+
+\newpage
+\lead{Contact resolution.} A one-contact change shifts Q by one half for a chain with two starting contacts but by one hundredth for a chain with a hundred. Such differences can affect a refitted smoother even with the test set fixed.
+
+\subsection{Separate L4 control: full-data seeds and deletions}
+The 10 additional triples were $(100k+1,100k+2,100k+3)$ for $k=1,\ldots,10$. The full-data runs held the training, validation and test samples fixed and repeated the same validation search. The seed range therefore includes any shift in the selected MLP checkpoint induced by the seed set. We froze all fitted models before scoring. The six comparisons in the main-text L4 table use only these new fits; each gain averages over the same 12 test chains. The seed range varies the MLP seeds, not the data used to fit either deterministic smoother.
+
+Compared \emph{separately} with the earlier rounded W1 gains, the L4 full-data reruns with the original seed triple differed by $+0.000314$, $+0.000288$ and $+0.000103$ percentage points for C, P and Q, respectively. These comparisons use rounded earlier values and are not a test of hardware equivalence. The public post hoc archive lists the ranges and all deletion summaries.
+
+\section{Additional robustness checks}
+\subsection{Comparing targets without changing the chains}
+To describe sensitivity to the mix of test chains, we drew 20,000 equal-size resamples of chain IDs with replacement (NumPy seed 20261222). We used the same indices for all observables and both methods and held the fits fixed. On the original 12 test chains the middle 95\% of mean gains over W1 at 1~ns spanned $[-0.156,+0.372]$\% for C, $[+0.163,+0.887]$\% for P and $[+0.622,+1.148]$\% for Q. For the paired difference Q minus C, the corresponding spread was $[+0.631,+0.921]$ percentage points, compared with $[-0.229,+0.321]$ across the rotating 37. These summaries omit retraining and are not population confidence intervals. In the original deletion analysis, the mean gain over W1 stayed positive in all 19 deletions for P, 18 for Q and only 7 for C (Figure~\ref{fig:inf}).
+
+\mt{tab:controls}{Horizon, origin spacing and predictor controls on the 100 ps grid}
+{\ttab\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}\toprule
+&&\multicolumn{3}{c}{Joint MLP, all origins}&\multicolumn{3}{c}{1 ns controls}\\\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Panel & Target & 0.1 ns & 1 ns & 5 ns & Sparse & Single & Affine\\\midrule
+\tableinput tables/controls.tex \bottomrule
+\end{tabular*}\par}
+\fnote{Mean gain (\%) over W1. Sparse scores the same joint predictions at every 101st origin (nine per replica). Single trains only for 1~ns. Affine fits an intercept and unrestricted linear combinations of all eight deviation vectors per output by smoothed absolute loss. The first Q affine gain is about $2\times10^{-6}$\%, rounded here to zero.}
+
+All three targets favored the joint MLP on average at 0.1~ns and W1 at 5~ns in both summaries. The result at 1~ns depended on the control (Table~\ref{tab:controls}). For P the 12-chain gain dropped from $+0.552$\% to $+0.210$\% under single-horizon training. For C and Q it did not drop. The affine control did not reproduce the joint network's gains, but the network and affine model also differ in regularization, training and model selection. A purely nonlinear contribution is not identified.
+
+\newpage
+\subsection{A bounded target does not imply bounded predictions}
+In the rotating analysis, \cid{} was itself tested once using a different fit. The unconstrained MLP produced 1,102 out-of-range Q predictions among 99,789 at 1~ns, all on this chain. None came from the original 12 test chains. The corresponding counts across the 37 chains were 1,125 at 0.1~ns and 961 at 5~ns. W1 is bounded by construction.
+
+As post hoc diagnostics, clipping both predictions to $[0,1]$ changed the rotating 1~ns gain from $+0.334$\% to $+0.490$\%. Clipping and rounding both to the nearest feasible multiple of the reciprocal contact count gave $+0.125$\%. Excluding this chain only from scoring gave $+0.299$\% at 1~ns and $-0.075$\% at 5~ns, compared with $-0.759$\% at 5~ns when retained. These operations answer a different question from retraining. We retain all chains and unmodified predictions in the designated analyses.
+
+\subsection{Implications for benchmarking}
+A comparison against a short mean mixes the value of a longer history with the value of a learned map. Comparing W2 with W1 then isolates the effect of switching the smoother's loss, not the effect of replacing one architecture with another. Even this control leaves differences in channel mixing, horizon sharing, optimization and capacity. Matching losses is a design principle, not a guarantee that W1 will outperform W2 on new chains.
+
+The practical reporting sequence is therefore to specify the observable and time grid, give persistence and a fixed mean, fit a multiwindow smoother to the evaluation loss, and report the remaining difference in physical units as well as within-chain percentages. When targets have heterogeneous ranges or denominators, test whether the conclusion survives changes to the training sample. A large win count or a narrow fixed-fit resampling spread cannot substitute for that check.
+
+The three paired targets differ in dimension, smoothness and support. The C and P outputs are distances; Q is a fraction whose resolution depends on the chain. As a descriptive check, the median within-chain 1~ns lag correlations, averaged first over channels and replicas, were 0.533, 0.296 and 0.473 for C, P and Q, respectively. A difference in gain is not a controlled effect of changing only the physical interpretation of the observable. The 37-chain screen also favored short, annotated chains and did not compare their sequences against mdCATH.
+
+\section{Checks on the saved scores and source trajectories}\label{checks}
+We checked two stages of the analysis: the conversion of saved errors into reported comparisons and the extraction of signals from trajectories. We did not retrain any model or generate new predictions on the locked test set.
+
+\subsection{Does the gain depend on how related chains are weighted?}
+The audit report, partition, entry scores and primary row matched the archived SHA-256 digests. We verified that the 150 chains each had one assignment and that none of the 106 recorded components crossed bins. We did not repeat the homology search. The primary comparison used 60 stored MAEs (two methods on 30 chains). Each MAE covers three replicas, with 9,000 origins per replica.
+
+For this \emph{post hoc} check, let $G_c$ be the set of locked chains in component $c$, and $\bar g_c$ their mean gain from Eq.~(1) of the main text. Equal weighting of components gives $\sum_c \bar g_c/21$ instead of $\sum_c |G_c|\bar g_c/30$. Separately, we removed each component's test scores in turn and averaged the remaining \emph{chains} equally. The fitted predictors stayed fixed in both calculations.
+
+\mt{tab:comp}{Sensitivity of the 1 ns comparison of \mc{} with W1 to the unit of analysis}
+{\ttab\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}\toprule
+Calculation & Unit receiving equal weight & Mean gain (\%)\\\midrule
+Prespecified & 30 chains & $+0.3276$\\
+Reweighted & 21 component means & $+0.3190$\\
+Omit one component & Remaining chains, 21 omissions & $+0.2971$ to $+0.3575$\\\bottomrule
+\end{tabular*}\par}
+\fnote{Positive values favor the network. The last row reports the smallest and largest means, not an interval for a population parameter. The groups share fitted models.}
+
+Seventeen components contained one chain each, two contained two chains each, and the others contained three and six. Mean gains were positive in 19 components and negative in two. Omitting the largest component left a mean gain of $+0.3210$\% on 24 chains. No single component accounted for the direction of the primary result (Table~\ref{tab:comp}).
+
+\newpage
+\lead{Table reconstruction.} We recomputed the MAE comparisons using decimal arithmetic on the 17,388 stored rows and, separately, 1,824 historical score rows. For mdCATH we averaged each domain's errors over fits before taking a ratio. All counts matched across 959 distinct summary rows. No absolute difference exceeded $2.03\times10^{-14}$ in the reported units (\ang{} or percentage points). The primary CSV repeats one of these rows. This verifies aggregation, not the predictions underlying the saved errors.
+
+\subsection{A second reader for the additional 37 chains}
+We downloaded the public ATLAS archives again. All 37 starting PDB files and 111 XTC files matched the recorded digests. We read them with MDTraj 1.11.2 \cite{mdtraj}, independently of the original decoder. Atom counts, C$\alpha$ indices and all 1,001 timestamps (0 to 100,000~ps in 100~ps steps) agreed for each replica. We checked all 110,889 retained frames, reselected the three disjoint pairs and verified the starting contact count on each chain.
+
+We converted MDTraj's single-precision coordinates $x$ (nm) to double precision before calculating $10x$ in \ang{}. Separately, we recovered the \href{https://manual.gromacs.org/current/reference-manual/file-formats.html\#xtc}{XTC grid}. For each coordinate we used $k=\mathrm{round}(px)$ and $10k/p$ in \ang{}, with $p$ from the frame header. For all retained C$\alpha$ coordinates, $px$ lay within 0.0035 of an integer. This reproduces the original decoder's precision convention.
+
+\mt{tab:readout}{Differences from the archived signals on 110,889 retained frames}
+{\ttab\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Coordinate treatment & Max. $|\Delta C|$ (\ang) & Max. $|\Delta P|$ (\ang) & Max. $|\Delta Q|$ & Frames with a count change\\\midrule
+Direct conversion & $2.96\times10^{-6}$ & $6.63\times10^{-6}$ & $8.06\times10^{-3}$ & 4\\
+Recovered XTC grid & $7.64\times10^{-14}$ & 0 & $1.11\times10^{-16}$ & 0\\
+Integer cutoff on grid & --- & --- & $1.11\times10^{-16}$ & 0\\\bottomrule
+\end{tabular*}\par}
+\fnote{C and P are distances; Q is a fraction. Maxima span all frames and channels. Every file used $p=5{,}000$ per nm (grid spacing 0.002~\ang). The last row uses $25\sum_{j=1}^3(\Delta k_j)^2\leq 16p^2$ for contacts only.}
+
+Direct conversion added one contact in three frames and lost one in a fourth (Table~\ref{tab:readout}). On the recovered grid, all 21,119,859 decisions agreed with the integer test; none fell exactly at 8~\ang{}. The counts matched the archive in every frame. We retained all original signals and scores. We did not test the effect of a different cutoff on forecasts.
+
+\begingroup\linespread{1.07}\fontsize{10}{12.05}\selectfont\raggedright\input{supporting.bbl}\endgroup
+\end{document}

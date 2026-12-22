@@ -1,9 +1,9 @@
 # Beat the Moving Average First
 
-**Baseline Choice in Forecasting Protein Distances and Contacts**<br>
-Aaron Wu · Research article · Author draft · 22 December 2026
+**Benchmarking Protein Distance and Contact Forecasts**<br>
+Aaron Wu · Research article · 22 December 2026
 
-[Manuscript (PDF, 13 pages)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Author declarations](paper/declarations.tex) · [Analysis code](revision/README.md) · [Data sources](v2/DATASETS.md)
+[Manuscript (PDF, 9 pages)](paper/main.pdf) · [Supporting Information (PDF, 7 pages)](paper/supporting.pdf) · [LaTeX source](paper/main.tex) · [Author declarations](paper/declarations.tex) · [Analysis code](revision/README.md) · [Data sources](v2/DATASETS.md)
 
 How much does a neural forecast improve on smoothing the same history? On 30 held-out ATLAS chains at 1 ns, the network reduced mean absolute error by 7.33% relative to a 12-frame mean, but by only 0.328% relative to a smoother fitted to the same nine windows with a matched loss. These are averages of within-chain percentage reductions.
 
@@ -13,29 +13,32 @@ How much does a neural forecast improve on smoothing the same history? On 30 hel
 | --- | --- | --- |
 | Sections 2–4 | ATLAS: 150 chains, including the 30 held out for the primary comparison | [Protocol](v2/PROTOCOL.md) · [Primary result](v2/results/primary.csv) · [Native-grid results](v2/results/native.csv) |
 | Section 5 | Transfer to 150 mdCATH domains | [Matched-grid results](v2/results/matched_grid.csv) · [Dataset notes](v2/DATASETS.md) |
-| Sections 6–8 and Appendix B | Distances, contacts and training-set sensitivity on 37 additional ATLAS chains | [Scripts and study plan](revision/extension/) · [Colab notebook](revision/Rerun_extension_Colab.ipynb) |
-| Appendix C | Group weighting and independent trajectory checks | [Verification scripts](revision/verification/code/) · [Required inputs](revision/README.md#verification-and-provenance) |
+| Sections 6–8 and SI S2–S4 | Distances, contacts and training-set sensitivity on 37 additional ATLAS chains | [Scripts and study plan](revision/extension/) · [Colab notebook](revision/Rerun_extension_Colab.ipynb) |
+| Sections 4 and 7; SI S3 | Post hoc single-seed scores, component bootstrap and separate L4 deletion controls | [Scripts and scope](revision/posthoc/) · [Aggregate results and receipts](revision/posthoc/results/) |
+| SI S5 | Group weighting and independent trajectory checks | [Verification scripts](revision/verification/code/) · [Required inputs](revision/README.md#verification-and-provenance) |
 
-The original locked ATLAS test was run once. The [frozen benchmark](https://github.com/jinsixiong9-coder/beat-the-moving-average-first/tree/9168826613190387605e8a0fcd454a2b951a649f/v2) is preserved on `v2-jcim`. Its historical checks expect that checkout, not the updated manuscript on `main`. The notebook above runs the separate 37-chain study, not the locked test.
+The original locked ATLAS test was run once. The [frozen benchmark](https://github.com/jinsixiong9-coder/beat-the-moving-average-first/tree/9168826613190387605e8a0fcd454a2b951a649f/v2) is preserved on `v2-jcim`. Its historical checks expect that checkout, not this revised manuscript. The extension notebook runs the separate 37-chain study, not the locked test.
 
-The code and [aggregate results](v2/results/) are public. Rechecking the saved scores requires additional records from the author's archive. Appendix D describes those records and the software license. The [generative AI declaration](paper/declarations.tex) appears on page 12.
+The code and [aggregate results](v2/results/) are public. Rechecking the saved scores requires additional records from the author's archive. The **Data and Software Availability** section distinguishes the public archive from private records and explains the scope of the software license. The later component bootstrap conditions on the saved fits; it was requested after inspection of the locked results, outside the original [post hoc plan](revision/posthoc/PLAN.md). Deletion summaries name the omitted training chain but contain no individual test scores. The manuscript describes AI assistance in Methods and [Acknowledgments](paper/declarations.tex).
 
 ## Build the manuscript
 
-The [paper directory](paper/) contains the [bibliography](paper/main.bbl), [three vector figures](paper/figures/), [table fragments](paper/tables/) and [build notes](paper/README.txt). From the repository root, run pdfLaTeX three times to resolve cross-references. No BibTeX, GPU, data download or model training is needed.
+The [paper directory](paper/) contains the [main bibliography](paper/main.bbl), [SI source](paper/supporting.tex) and [SI bibliography](paper/supporting.bbl), [three vector figures](paper/figures/), [table fragments](paper/tables/) and [build notes](paper/README.txt). From the repository root, run pdfLaTeX three times per document to resolve cross-references. No BibTeX, GPU, data download or model training is needed.
 
 ```sh
 (
   cd paper || exit 1
-  for pass in 1 2 3; do
-    pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex || exit 1
+  for doc in main supporting; do
+    for pass in 1 2 3; do
+      pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error "$doc.tex" || exit 1
+    done
   done
 )
 ```
 
 ## Earlier 32-chain study
 
-Appendix A describes the historical panel of eight pilot entries and 24 further entries. The [earlier manuscript](https://github.com/jinsixiong9-coder/beat-the-moving-average-first/blob/415d07f89dee850298e02d73b5b9186596d70b53/paper/main.pdf), [original draft](review/original/), [中文逐项核验](review/Review_checks_zh.md), [archived analyses](analysis/legacy/) and [ATLAS data notice](DATA_NOTICE.md) refer to that study.
+SI Section S1 describes the historical panel of eight pilot entries and 24 further entries. The [earlier manuscript](https://github.com/jinsixiong9-coder/beat-the-moving-average-first/blob/415d07f89dee850298e02d73b5b9186596d70b53/paper/main.pdf), [original draft](review/original/), [中文逐项核验](review/Review_checks_zh.md), [archived analyses](analysis/legacy/) and [ATLAS data notice](DATA_NOTICE.md) refer to that study.
 
 <details>
 <summary>Earlier tables, verification commands and archived runs</summary>

@@ -1,87 +1,45 @@
 % !TeX program = pdflatex
 % Compile three times with pdflatex -no-shell-escape -halt-on-error main.tex
-\newcommand{\DoNotLoadEpstopdf}{} % Vector PDFs only.
-\documentclass[10pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{amsmath,lmodern}
-\renewcommand{\rmdefault}{ptm}
-\usepackage[scaled=.90]{helvet}
-\usepackage[a4paper,left=24mm,right=24mm,top=22mm,bottom=22mm,headheight=14pt,headsep=15pt,footskip=26pt]{geometry}
-\usepackage{graphicx,booktabs,xcolor}
-\definecolor{ink}{HTML}{142E40}
-\definecolor{teal}{HTML}{006E70}
-\definecolor{faint}{HTML}{526A79}
-\definecolor{line}{HTML}{ADC3C6}
-\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Aaron Wu},pdftitle={Beat the Moving Average First: Baseline Choice in Forecasting Protein Distances and Contacts},pdfsubject={Cross-protein evaluation of point forecasts for molecular dynamics observables}]{hyperref}
-\urlstyle{same}
-\input{glyphtounicode}\pdfgentounicode=1
-\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt plus .8pt minus .4pt}
-\linespread{1.09}\setlength{\emergencystretch}{1.5em}\raggedbottom
-\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
-\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
-\makeatletter
-\renewcommand\section{\@startsection{section}{1}{0pt}{-11pt plus -1pt minus -1pt}{4pt}{\sffamily\bfseries\fontsize{15}{17}\selectfont\color{ink}}}
-\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-8pt plus -1pt minus -1pt}{2pt}{\sffamily\bfseries\fontsize{12}{14}\selectfont\color{ink}}}
-\def\@seccntformat#1{\textcolor{teal}{\csname the#1\endcsname}\hspace{.65em}}
-\def\ps@note{\def\@oddhead{\vbox{\hbox to \textwidth{\sffamily\footnotesize\color{faint}AARON WU\hfill BEAT THE MOVING AVERAGE FIRST}\vskip5pt\color{line}\hrule height.55pt}}\let\@evenhead\@oddhead\def\@oddfoot{\hfill\sffamily\small\color{faint}\thepage\hfill}\let\@evenfoot\@oddfoot}
-\def\ps@first{\ps@note\let\@oddhead\@empty\let\@evenhead\@empty}
-\let\tableinput\@@input
-\makeatother
-\pagestyle{note}
-\newcommand{\lead}[1]{\textbf{\textcolor{ink}{#1}}}
-\newcommand{\mt}[2]{\par\vspace{4pt}\refstepcounter{table}\label{#1}{\sffamily\bfseries\color{ink}\textcolor{teal}{Table \thetable.}\enspace #2}\par\nobreak\vspace{-2pt}}
-\newcommand{\fnote}[1]{\par\nobreak\vspace{-2pt}{\fontsize{9.6}{11.5}\selectfont\color{faint}#1\par}}
-\newcommand{\fc}[2]{\refstepcounter{figure}\label{#1}\par\nobreak\vspace{-4pt}{\small\textcolor{teal}{\sffamily\bfseries Figure \thefigure.}\enspace #2\par}}
-\newcommand{\val}[1]{\ensuremath{#1}}
-\newcommand{\ang}{\mbox{\AA}}
-\newcommand{\ttab}{\fontsize{9.5}{11.4}\selectfont\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3pt}}
-\newcommand{\rhead}[1]{\multicolumn{1}{r}{#1}}
-\newcommand{\cgroup}[2]{\multicolumn{#1}{@{}l}{\itshape\color{teal}#2}}
-\newcommand{\nine}{\mathrm{W}_{2}}
-\newcommand{\lad}{\mathrm{W}_{1}}
-\newcommand{\graphic}[1]{\par\vspace{6pt}\noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par\vspace{4pt}}
-\newcommand{\cid}{\texttt{2wqi\_D}}
-\newcommand{\mc}{M$_9$}
-\newcommand{\code}[1]{\texttt{#1}}
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
-% Model identifier recorded for this revision; not a model used for forecasting.
-\newcommand{\codexmodel}{\texttt{gpt-6.3-astra}}
-\newcommand{\plotcredit}{The plot uses saved results and Python code developed with OpenAI Codex.}
+\input{preamble.tex}
 \begin{document}
 \thispagestyle{first}
-{\sffamily\bfseries\small\color{teal}RESEARCH ARTICLE\hfill AUTHOR DRAFT\enspace /\enspace 22 DECEMBER 2026\par}
+
+{\sffamily\bfseries\small\color{teal}RESEARCH ARTICLE\hfill 22 DECEMBER 2026\par}
+
 \vspace{2pt}{\color{teal}\hrule height1.1pt}\vspace{9pt}
 {\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont Beat the Moving Average First:\par}
-\vspace{-2pt}{\sffamily\bfseries\color{ink}\fontsize{15.9}{19.5}\selectfont Baseline Choice in Forecasting Protein Distances and Contacts\par}
+\vspace{-2pt}{\sffamily\bfseries\color{ink}\fontsize{15.9}{19.5}\selectfont Benchmarking Protein Distance and Contact Forecasts\par}
 \vspace{3pt}{\sffamily\lead{Aaron Wu}\enspace\textcolor{faint}{/}\enspace Independent researcher\hfill\textcolor{faint}{Correspondence:}\enspace\href{mailto:aaron.wu.research@gmail.com}{aaron.wu.research@gmail.com}\par}
 \vspace{5pt}
-\lead{Abstract.} How much does a neural forecast improve on smoothing the same history? We predicted distances between segment centroids from molecular dynamics trajectories. On 30 held-out ATLAS chains at 1~ns, a three-seed ensemble of multilayer perceptrons reduced mean absolute error by 7.33\% on average per chain relative to a 12-frame mean. In the prespecified comparison with a convex average fitted to smoothed absolute loss over the same nine windows as the network, the gain was 0.328\%. The network won on 27 chains, yet mean errors differed by only 0.00083~\ang. Weighting the 21 chain groups equally gave a gain of 0.319\% in a post hoc check. On a coarser grid, models trained on ATLAS gave gains over the loss-matched average of $+0.350$\% at 1~ns and $-0.130$\% at 5~ns across 150 mdCATH domains. We then compared three observables on 37 additional ATLAS chains. For contact retention at 1~ns, the network beat the loss-matched average on all 12 original test chains. In a post hoc analysis that omitted each of 19 training chains in turn, the mean gain stayed positive in 18 refits. Omitting the chain with a single reference contact reversed all 12 comparisons, largely because the refitted average improved more than the network. Forecast benchmarks should match the baseline's history and loss to the model's and examine sensitivity to the training sample as well as the test sample.
+
+\lead{Abstract.} How much of a neural forecast's apparent advantage on molecular dynamics trajectories survives comparison with a moving average fitted to the same history and loss? For segment distances at 1~ns on 30 locked ATLAS chains, a three-seed multilayer perceptron (MLP) ensemble reduced mean absolute error by 7.33\% on average per chain against a 12-frame mean but by only 0.328\% against the prespecified nine-window average fitted to smoothed absolute loss (27/30 wins). On a coarser grid, the mean gain over that fitted baseline across 150 mdCATH domains reversed from $+0.350$\% at 1~ns to $-0.130$\% at 5~ns. In a separate contact-retention task, omitting a training chain with just one starting contact reversed all 12 MLP wins against the absolute-loss average; the post hoc gain fell below the seed range against that baseline but within the range against a squared-loss average.
 
 {\small\textcolor{faint}{\textbf{Keywords:} molecular dynamics; time series; protein geometry; absolute error; benchmark design}\par}
 \section{Introduction}
 A time series extracted from an atomistic simulation combines fluctuations on several time scales. A predictor that suppresses fast variation may improve on carrying the latest observation forward, even if it learns little beyond a local average. The relevant comparator depends on the question: persistence tests whether a forecast improves on the present, whereas a fitted smoother tests whether more elaborate processing of the same history helps.
 
-Prior studies have forecast receptor positions with recurrent networks \cite{gpcr} and short-term peptide motion from reduced torsional coordinates \cite{torsion}. Other methods propagate coarse-grained trajectories probabilistically \cite{pfcg}, generate molecular trajectories \cite{mdgen} or sample conformational ensembles \cite{alphaflow}. We ask a narrower question: given the recent history of a few geometric observables on a previously unseen chain, what are their values at fixed future times? We use a fresh observed history at each forecast origin, not a model's earlier predictions. A low point error does not establish that simulated trajectories, populations or transition rates are accurate \cite{msm}.
+Prior studies have forecast receptor positions with recurrent networks \cite{gpcr} and short-term peptide motion from reduced torsional coordinates \cite{torsion}. Other methods propagate coarse-grained trajectories probabilistically \cite{pfcg}, generate molecular trajectories \cite{mdgen} or sample conformational ensembles \cite{alphaflow}. ConfRover learns from protein trajectories and can generate either a sequence of conformations or a single conformation without a time context \cite{confrover}. TrajCast updates atomic positions and velocities autoregressively \cite{cast}.
 
-Simple linear predictors can be strong competitors in time-series benchmarks \cite{zeng}. Forecast evaluation also depends on the loss, available information and sampling design \cite{pitfalls,gnu,weber}. We therefore hold a neural forecast fixed while changing the comparator, and then hold the test chains fixed while changing the training sample. Table~\ref{tab:map} distinguishes the samples used for these comparisons.
+We ask a narrower question: can the recent history of a few geometric observables predict their values on an unseen chain? We use a fresh observed history at each origin, not previous predictions. Point errors do not establish that simulated trajectories, populations or transition rates are accurate \cite{msm}.
 
-The distinction is easiest to see for a contact fraction. The same change in a single contact moves this fraction by one half if a chain has two reference contacts but only one hundredth if it has a hundred. A training sample containing both kinds of chain can change the fitted smoothing rule even when every test case is held fixed. We use this example to compare two diagnostics: deleting a test score and retraining without a training case.
+On monthly series from the M3 competition, Makridakis and colleagues compared machine learning forecasts with simple exponential smoothing and a seasonally adjusted naive forecast \cite{m3}. Simple linear predictors can be strong competitors in time-series benchmarks \cite{zeng}. On long-horizon forecasting tasks, SparseTSF used downsampling across periods to obtain competitive results with fewer than a thousand parameters \cite{sparse}. Forecast evaluation also depends on loss, available information and sampling design \cite{pitfalls,gnu,weber}. Table~\ref{tab:map} distinguishes the primary comparison from the other analyses; details are in the Supporting Information (SI).
 
 \mt{tab:map}{Evidence used in this study}
 {\ttab\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}\toprule
 Sample & Main question & Status here\\\midrule
-Historical ATLAS, 32 chains & How did the comparison arise? & Earlier study, Appendix~\ref{hist}\\
+Historical ATLAS, 32 chains & How did the comparison arise? & Earlier study, SI Section S1\\
 New ATLAS, 150 chains & Does the network beat a matched smoother? & One primary contrast on 30 chains\\
 mdCATH, 150 domains & Does the sign transfer on a coarser grid? & Exploratory, no adaptation\\
 Further ATLAS, 37 chains & Does the result depend on the observable? & Secondary; 12 original test chains\\\bottomrule
 \end{tabular*}\par}
 \fnote{The three ATLAS panels have distinct chain IDs. The 37-chain analysis includes its 12 test cases. We do not pool results across panels or interpret chains, domains and trajectories as interchangeable replicates.}
 
+On the locked chains, the same forecasts gained 7.33\% over a 12-frame mean but 0.328\% over a fitted average. This contrast motivates three benchmark controls: fit an average using the model's windows and loss, report gains by chain, and show how those gains vary with training seeds.
+
 \newpage
-\section{Study design and scoring}\label{methods}
+\section{Methods: study design and scoring}\label{methods}
 \subsection{One primary comparison on new chains}
-The historical panel suggested that a change in the smoother's training loss could reverse a model ranking. Before collecting the next ATLAS panel, we committed a time-stamped protocol specifying one primary estimate: the mean within-chain reduction in absolute error for a nine-scale, absolute-loss multilayer perceptron (\mc) versus a smoothed absolute-loss weighted average (W1) at 1~ns on the locked chains. The protocol is now publicly available (Appendix~\ref{availability}), but the original commit was not a public preregistration. It specified no significance test, minimum useful effect or equivalence margin. All other comparisons in this panel are exploratory.
+The historical panel suggested that a change in the smoother's training loss could reverse a model ranking. Before collecting the next ATLAS panel, we committed a time-stamped protocol specifying one primary estimate: the mean within-chain reduction in absolute error for a nine-scale, absolute-loss multilayer perceptron (\mc) versus a smoothed absolute-loss weighted average (W1) at 1~ns on the locked chains. The protocol is now publicly available (see Data and Software Availability), but the original commit was not a public preregistration. It specified no significance test, minimum useful effect or equivalence margin. All other comparisons in this panel are exploratory.
 
 We used the standard ATLAS release of 18 November 2024 \cite{atlas}. Of 1,938 entries, we excluded in order the 32 historical entries, 17 shorter than 45 residues, 493 lacking valid CATH annotations and 273 spanning several CATH classes. From the remaining 1,123 we allocated 150 places proportionally by class using largest remainders. Within each class we took entries in ascending order of the SHA-256 digest of \texttt{20261221:atlas:} followed by the chain ID. All 150 first choices passed trajectory checks. The class 1, 2, 3, 4 and 6 counts were 42, 22, 78, 4 and 4, respectively.
 
@@ -112,11 +70,12 @@ This weights chains with larger reference errors more heavily, so even the sign 
 Dense, overlapping origins improve coverage of a trajectory; they do not supply independent chains \cite{blocking}. The four fits share training chains, so the range of their mean gains is descriptive, not a confidence interval \cite{bengio}.
 
 \newpage
-\section{Forecasts from the same history}\label{models}
+\section{Methods: forecasts from the same history}\label{models}
 \subsection{A geometric signal and three sampling grids}
-For the main analysis we divided the ordered C$\alpha$ atoms into three contiguous segments as equally as possible, assigning extra residues to the first segments (NumPy \texttt{array\_split}). We took unweighted geometric centroids and computed Euclidean distances between segments 1--2, 2--3 and 1--3 in \ang. This coarse projection is invariant to rigid motion but does not identify individual contacts. Predictors received neither chain identifiers nor sequence, force, temperature or structural-class labels.
 
-ATLAS provides three 100~ns replicas per chain (GROMACS, CHARMM36m, 300~K) \cite{atlas}. We checked sequence and C$\alpha$ ordering, continuity and the time grid, converted nanometers to \ang{} and used the supplied trajectories without additional alignment. On the native grid, omitting time zero left 10,000 frames per replica. Origins 500 through 9,499, indexed from zero after truncation, support all three horizons. We trained and validated at every tenth origin and tested at every origin. History never crossed replica boundaries.
+We split each chain's ordered C$\alpha$ atoms into three contiguous segments of nearly equal size (extra residues first; NumPy \texttt{array\_split}). The three pairwise distances between their geometric centroids are invariant to rigid motion but do not identify individual contacts. No predictor received chain IDs, sequence, force, temperature or structural-class labels.
+
+Each ATLAS chain has three 100~ns replicas (GROMACS, CHARMM36m, 300~K) \cite{atlas}. We checked sequence and C$\alpha$ order, continuity and timestamps, converted nm to \ang{} and did not realign. Dropping time zero left 10,000 native frames per replica. Origins 500--9,499 (zero-based after truncation) support all horizons. We used every tenth origin for training and validation and every origin for testing, never crossing replicas.
 
 \mt{tab:windows}{Frame counts and physical spans are different controls}
 {\ttab\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
@@ -128,9 +87,9 @@ Paired, 100 ps & 1, 2, 3, 5, 7, 12, 17, 26, 51 &1.1 ns &5 ns &899\\\bottomrule
 \fnote{Origins are per test replica. The native and paired grids use horizons 0.1, 1 and 5~ns; the matched grid uses 1 and 5~ns. A width of $w$ spans $w-1$ sampling intervals. All legal origins are used for fitting on the two coarser grids.}
 
 \subsection{Smoothing and the training objective}
-For an observed vector $d_t$ and horizon $h$, define $m_w(t)=w^{-1}\sum_{k=0}^{w-1}d_{t-k}$. Persistence is $m_1$; Mean12 is $m_{12}$. Our fitted forecast is $\sum_w a_{hw}m_w(t)$, with nonnegative weights summing to one, shared across channels but fitted separately for each horizon. The nine weights give eight degrees of freedom. W2 minimizes squared error. W1 minimizes the average $F$ of $\sqrt{r^2+\epsilon^2}$ over scalar training residuals $r$, with $\epsilon=10^{-6}$ in fitting units. The distinction matters: unconstrained population optima under squared and absolute losses are conditional means and medians, respectively \cite{gnu}.
+For an observed vector $d_t$ and horizon $h$, define $m_w(t)=w^{-1}\sum_{k=0}^{w-1}d_{t-k}$. Persistence is $m_1$; Mean12 is $m_{12}$. Our fitted forecast is $\sum_w a_{hw}m_w(t)$, with nonnegative weights summing to one, shared across channels but fitted separately for each horizon. The nine weights give eight degrees of freedom. W2 minimizes squared error. W1 minimizes the average $F$ of $\sqrt{r^2+\epsilon^2}$ over scalar training residuals $r$, with $\epsilon=10^{-6}$ in fitting units. Without constraints, squared and absolute loss target conditional means and medians, respectively~\cite{gnu}.
 
-Each fitted average is also a causal filter: the coefficient of lag $k$ is $b_{hk}=\sum_{w>k}a_{hw}/w$. These coefficients are nonnegative, sum to one and decrease weakly with lag, with jumps only at window boundaries. Thus a fitted reference can emphasize slow variation without using negative or oscillatory lag weights.
+At lag $k$, the fitted filter has weight $b_{hk}=\sum_{w>k}a_{hw}/w$. These weights sum to one, are nonnegative and nonincreasing, and change only at window boundaries.
 
 We used sequential least squares programming from uniform weights. If $L$ is mean absolute loss and $u=\nabla F(a)$, then $0\leq F-L\leq\epsilon$. The tangent bound for convex $F$ and the minimum of a linear function over the simplex $\mathcal S$ give
 \begin{equation}\label{cert}
@@ -141,14 +100,18 @@ We required optimizer success and a W1 bound below $3\times10^{-6}$ in fitting u
 \subsection{Neural correction to Mean12}
 The MLP predicts residuals from $m_{12}$ given the eight nontrivial $m_w-d_t$ vectors, widest first. W1 can also be written as a correction to $m_{12}$ from these deviations. The MLP can mix channels and extrapolate; W1 cannot. We standardized deviations by training-channel moments pooled over origins and active scales. Four zero slots give 12 inputs per channel, 36 in total. Two hidden layers of 46 and 65 SiLU units map them jointly to three distances at each horizon (nine outputs on this grid). Training used absolute loss, AdamW (weight decay 0.01), shuffled batches of 1,024, and cosine decay to 5\% of the initial rate over 12 epochs. At rates 0.001 and 0.003 we compared epochs 3, 6 and 12 by validation MAE of the mean prediction across seeds 11, 29 and 47, equally weighting outputs. Ties favor the lower rate, then the earlier epoch. Validation data were not added to training.
 
-\lead{Analysis software.} OpenAI Codex (\codexmodel{} for this revision) assisted with the design, coding and execution of the studies in Sections~\ref{obs}--\ref{robust} and the numerical checks in Appendix~\ref{checks}. Python scripts computed the forecasts and errors. The plotting script, \texttt{figures.py}, reads saved results and fitted weights.
+\lead{Analysis software.} OpenAI Codex (\codexmodel{} in the earlier revision) assisted with the design, coding and execution of the paired-observable and training-deletion studies and the numerical checks in SI Section S5. Python scripts computed forecasts and errors; \texttt{figures.py} plots saved results and weights. For the post hoc checks, Codex wrote the code, ran the score checks and L4 refits, and revised the manuscript. The author reviewed the manuscript, checked the scripts and suggested revisions.
 
 \newpage
 \section{Results on the native ATLAS grid}\label{native}
 \subsection{A small difference on most locked chains}
-At 1~ns, \mc{} reduced MAE relative to W1 by a mean of \lead{0.3276\%} on the 30 locked chains (27 wins, no ties; median $+0.3177$\%). The four bin means were $+0.3302$, $+0.3484$, $+0.4847$ and $+0.1439$\%. Mean errors were 0.286851~\ang{} for \mc{} and 0.287682~\ang{} for W1. Their difference of 0.000831~\ang{} measures forecast error, not structural resolution.
+At 1~ns, \mc{} reduced MAE relative to W1 by a mean of \lead{+0.3276\%} on the 30 locked chains (27 wins, no ties; median $+0.3177$\%). The four bin means were $+0.3302$, $+0.3484$, $+0.4847$ and $+0.1439$\%. Mean errors were 0.286851~\ang{} for \mc{} and 0.287682~\ang{} for W1. Their difference of 0.000831~\ang{} measures forecast error, not structural resolution.
 
-Compared with Mean12, the same network predictions reduced MAE by 7.333\% on average, and W1 reduced it by 7.030\%. Both beat Mean12 on all 30 chains. The primary gain uses W1 as the denominator, so it is not the difference between these percentages. Switching from W2 to W1 changes the smoother's loss but not its windows, constraints or training sample (Figure~\ref{fig:base}).
+\lead{Individual seeds (post hoc).} Rescoring the saved forecasts for seeds 11, 29 and 47 separately gave gains over W1 of $+0.3114$\% (27/30), $+0.3065$\% (27/30) and $+0.2834$\% (26/30), respectively. The arithmetic mean of the three gains was $+0.3004$\%; for the primary estimate we averaged predictions before scoring. We selected the learning rate and epoch by \emph{ensemble} validation MAE, not separately for each seed.
+
+\lead{Fixed-fit bootstrap (post hoc).} After seeing the locked results, we drew 20,000 resamples of 21 connected components with replacement (NumPy \texttt{default\_rng}, seed 20261222). We averaged gains over all chains in each resample, counting every draw of a component with all its chains. The 2.5th and 97.5th percentiles gave a 95\% bootstrap interval of $[+0.2064,+0.4387]$\%. This interval does not include uncertainty from retraining.
+
+Against Mean12, the same MLP predictions gained 7.333\% and W1 gained 7.030\%; both won on all 30 chains. The primary gain uses W1 as the denominator, not the difference between these percentages. W2 and W1 differ in loss, not windows, constraints or training data (Figure~\ref{fig:base}).
 
 \graphic{baseline}
 \fc{fig:base}{\lead{Only the comparator changes within each row.} Each mark is a mean of within-chain or within-domain gains. The shaded row contains the primary comparison (circle). The first three rows use native ATLAS data; the last two use separately fitted coarse-grid models (Section~\ref{external}). Connecting lines are differences between comparisons, not uncertainty intervals. \plotcredit}
@@ -161,12 +124,11 @@ Panel & Chains & 0.1 ns & 1 ns & 5 ns\\\midrule
 \fnote{Parentheses give wins. Only the dense locked 1~ns cell was primary. Sparse scoring starts at the first eligible origin and takes every 1,001st (nine per replica). The historical panel helped motivate the comparison.}
 
 \subsection{Sensitivity to related chains and overlapping origins}\label{posthocweight}
-At 1~ns, giving each of the 21 connected components equal weight yielded a mean gain of $+0.3190$\% in a post hoc check. The mean favored \mc{} in 19 components. After omitting each component in turn, gains averaged over the remaining chains ranged from $+0.2971$\% to $+0.3575$\% (Appendix~\ref{checks}).
+At 1~ns, giving each of the 21 connected components equal weight yielded a mean gain of $+0.3190$\% in a post hoc check. The mean favored \mc{} in 19 components. After omitting each component in turn, gains averaged over the remaining chains ranged from $+0.2971$\% to $+0.3575$\% (SI Section S5).
 
 Scoring nine origins per replica left a positive mean ($+0.433$\%) but only 16 wins (Table~\ref{tab:horizons}). Bin means ranged from $-0.179$\% to $+1.107$\%. We used one starting offset. The nine origins are not independent trials.
 
-\subsection{Model and representation controls}
-At 1~ns the squared-loss nine-scale MLP gained $+0.008$\% over W1 (15 wins), and the absolute-loss nine-scale Transformer gained $+0.361$\% (27 wins). Neither was the primary model. With 501 raw frames the squared-loss MLP had higher MAE than W1 by $0.935$\% (2 wins). Input size and parameter count also changed (Appendix~\ref{fulltable}).
+The alternative architectures and representations are compared in SI Section S1.
 
 \newpage
 \section{External transfer at a common cadence}\label{external}
@@ -187,7 +149,10 @@ Panel & ns & MLP & W1 & vs.\ Mean12 & vs.\ W2 & vs.\ W1\\\midrule
 \fnote{The open chains are the same 24 as in Table~\ref{tab:horizons}, scored using a different model and grid. The 12-frame mean now reaches back 11~ns rather than 110~ps. All entries in this table are exploratory.}
 
 \subsection{The external ranking reverses at 5 ns}
-At 1~ns, the MLP beat W1 on 93 of 150 domains with a mean gain of $+0.350$\% (Table~\ref{tab:external}). Across the four separately applied fits, the gains ranged from $+0.277$\% to $+0.432$\%. At 5~ns, only 60 domains favored the MLP, and all four fit-specific means were negative ($-0.229$\% to $-0.060$\%). Against W2, however, the same 5~ns forecasts won on 93 domains and gained $+0.469$\%. A comparison against Mean12 alone would instead suggest a nearly four-percent improvement. The other three nine-scale networks had mean 1~ns gains over W1 of $-3.275$\% to $-0.612$\% (errors in Table~\ref{tab:all}).
+
+At 1~ns, the MLP beat W1 on 93 of 150 domains with a mean gain of $+0.350$\% (Table~\ref{tab:external}). Across the four separately applied fits, the gains ranged from $+0.277$\% to $+0.432$\%. At 5~ns, the mean gain fell to \lead{$-0.130$\%} (60/150 wins), and all four fit-specific means were negative ($-0.229$\% to $-0.060$\%).
+
+The same 5~ns forecasts gained $+3.925$\% against Mean12 (128 wins) and $+0.469$\% against W2 (93 wins). Thus even with the history windows held fixed, changing the smoother's loss reversed the ranking. The other three nine-scale networks had mean 1~ns gains over W1 of $-3.275$\% to $-0.612$\% (errors in SI Table S1).
 
 The matched open ATLAS sample also changed sign with horizon. Its 1~ns mean ($+0.113$\%) masked substantial variation across bins ($-1.521$\% to $+1.273$\%). The bins contain different chains and use different fits; this range and the four external fit-specific means describe different sources of variation.
 
@@ -197,157 +162,57 @@ No accepted domain had a detected sequence match to the new ATLAS panel at the s
 \lead{An unavailable comparator.} We also intersected the nonlocked sample with the designated ATLAS splits from MDGen and AlphaFlow \cite{mdgen,alphaflow}. The two split definitions agreed. Only 89 training, 2 validation and 0 test entries remained; 29 were unmatched. We did not relabel entries or substitute our own test cohort. This comparison was not estimable; it provides no evidence about either generative model.
 
 \newpage
+
 \section{Paired forecasts of three observables}\label{obs}
-Centroid distances average over segments. To check whether that choice drove the result, we measured three observables on the same additional chains and forecast origins. The plan followed inspection of the preceding studies. It was fixed before scoring this secondary sample, not before the original research began.
+On 37 additional ATLAS chains we compared centroid distances (C), three residue-pair distances (P) and the fraction of starting contacts present (Q) at the same forecast origins. The secondary plan followed the main results. On the original 12 test chains, mean MLP gains over W1 at 1~ns were $+0.116$\%, $+0.552$\% and $+0.892$\%, respectively. For Q, the MLP beat W1 on all 12 chains but beat W2 on only 4. The paired Q-minus-C gain difference narrowed in the rotating analysis (SI Section S2).
 
-\lead{Sample.} We excluded the 182 previous ATLAS chains. We required 45--200 residues, one annotated topology and a known UniProt accession, and rejected shared PDB IDs, known topologies, accessions and detected sequence matches against the previous panels or an earlier selected chain. Only 37 of the intended 96 chains were available under this greedy screen. We did not relax it. All 111 replicas passed quality checks. The original split assigned 19 training, 6 validation and 12 test chains. After learning the count but before fitting, we specified two additional rotations to score every chain out of sample once (Appendix~\ref{protocol}).
-
-\lead{Definitions.} C denotes the three centroid distances. P denotes three C$\alpha$ pair distances: among pairs separated by at least 12 sequence positions, we greedily selected disjoint pairs closest to 8~\ang{} in the supplied starting structure. Their starting distances ranged from 7.91 to 12.19~\ang; they need not be contacts. For Q, we tracked the fraction of starting contacts present at each frame (separation $\geq 6$ positions, distance $\leq 8$~\ang; Appendix~\ref{checks}). This hard-cutoff proxy permits re-formation and differs from smooth native-contact measures \cite{best}. It is not a folding probability.
-
-\graphic{targets}
-\fc{fig:obs}{\lead{Each point is one chain at 1 ns.} Filled points are the original test cases, repeated unchanged in the 37-chain summary. Open circles come from the two additional fits. Vertical offsets separate points; only horizontal position encodes gain. The columns report means, not additional tests. \plotcredit}
-
-\mt{tab:paired}{Same test chains and same network predictions against three references, 1 ns}
-{\ttab\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}\toprule
-Panel & Target & MLP MAE & W1 MAE & vs.\ Mean12 & vs.\ W2 & vs.\ W1 & MLP wins$^*$\\\midrule
-\tableinput tables/targets.tex \bottomrule
-\end{tabular*}\par}
-\fnote{MAEs are in \ang{} for C and P and in raw fraction units for Q. Gains are percentages. $^*$Number of chains on which the \emph{MLP beats W1}. The rotating summary uses overlapping training sets.}
-
-The 12-chain mean gain for C was positive (Figure~\ref{fig:obs}, Table~\ref{tab:paired}) although the MLP's mean MAE was higher, illustrating the weighting difference in Eqs.~\ref{gain}--\ref{pooled}. For Q, every chain favored the MLP over W1, but just four favored it over W2. Thus matching the loss did not always make the comparator harder to beat. The paired Q-minus-C difference fell from $+0.776$ percentage points in the 12 chains to $+0.052$ across all 37. Neither a stable target ordering nor a general advantage for contact predictions follows from the first split.
-
-\newpage
 \section{When a training chain changes the result}\label{influence}
-Q has a chain-specific denominator. The 37 starting structures contained 1 to 441 reference contacts (median 178). One training chain, \cid, had only one. Its fraction was binary, whereas the original 12 test chains each had at least 54 contacts. This prompted a \emph{post hoc} test of training sensitivity, distinct from deleting a case when scoring.
 
-We omitted each of the 19 training chains in turn, kept the six validation and 12 test chains fixed, and refitted the joint MLP, W1 and W2 for each observable. Each MLP repeated the full validation search on the original grid; both smoothers were refitted at 1~ns. We froze all 57 observable-by-deletion fits before computing their test errors. These fits share almost all their data and are not independent experiments.
+\lead{Original post hoc deletion analysis.} The training chain \cid{} had a single reference contact, so its Q could only be zero or one. Omitting it and refitting reversed all 12 comparisons against W1: the mean Q gain went from $+0.892$\% (12/12 wins) to $-0.213$\% (0/12). Both forecasts improved, but W1 improved more. One reversal was nearly a tie (SI Section S3).
 
-\graphic{influence}
-\fc{fig:inf}{\lead{Training sensitivity at fixed test composition.} (A) Each dot or cross gives a mean gain over W1 on the same 12 test chains after a refit. Diamonds show the original fits. Vertical offsets separate marks. (B) Omitting the single-contact chain changed the W1 weight on the 51-frame mean from less than 0.00001 to 0.284. Weights describe mixtures of nested windows, not independent contributions. \plotcredit}
+\lead{Separate post hoc L4 control.} We refitted on all 19 training chains with the original seed triple (11, 29 and 47) and 10 new triples. We compared the resulting range with all 19 deletions at the original seeds. In each case we kept the six validation and 12 test chains fixed, repeated MLP selection on the same grid and refitted W1 and W2. Table~\ref{tab:seeds} compares only new L4 fits at 1~ns.
 
-\mt{tab:influence}{Deleting one test chain versus refitting without one training chain}
-{\ttab\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}\toprule
-& Ref. & Original & Test deletion range & Refit range & Refit median & Positive\\\midrule
-\tableinput tables/influence.tex \bottomrule
+\mt{tab:seeds}{Post hoc L4 control: mean MLP gain (\%) and deletion counts at 1 ns}
+{\ttab\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr rrr@{}}\toprule
+& & \multicolumn{2}{c}{Full training set (19 chains)} & \multicolumn{1}{c}{One chain omitted} & \multicolumn{3}{c}{Relative to seed range}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-5}\cmidrule(l){6-8}
+Target & Ref. & Original seeds & 11 seed sets & 19 deletions & Below & Inside & Above\\\midrule
+\tableinput tables/seed_ranges.tex \bottomrule
 \end{tabular*}\par}
-\fnote{All entries except counts are mean gains (\%) or summaries of those means. Test deletions retain 11 cases and both original models. Refits use 18 training cases and retain all 12 test cases. Positive counts refer to refits, not chains.}
+\fnote{The original-seed column reports a new full-data L4 fit, not a value from the earlier analysis. Both ranges are observed minima and maxima. We classified unrounded gains, counting equality with either endpoint as inside.}
 
-Without \cid{} in training (Table~\ref{tab:influence}), the Q gain over W1 changed from $+0.892$\% (12 wins) to $-0.213$\% (0 wins). One reversal was nearly a tie: on \texttt{3mol\_B} the refitted MAEs were 0.012083878 for the MLP and 0.012083836 for W1. Both methods improved on average. The MLP's MAE fell from 0.019515 to 0.019457, but W1's fell further, from 0.019670 to 0.019410. Changing only W1 gave $-0.441$\%; changing only the MLP gave $+1.116$\%. This does not isolate a causal effect of contact count: omission changes the sample and potentially the selected checkpoint.
+On L4, omitting \cid{} put the Q gain over W1 at $-0.2126$\% (0/12 wins), 1.0703 percentage points below the full-training seed range. The Q gain over W2 was $-0.2077$\%, \emph{within} its own seed range. All 19 Q gains against W2 rose relative to the original-seed L4 fit yet stayed negative and inside the range. For C against W1, the full-training seed range crossed zero.
 
-\newpage
+These post hoc ranges are descriptive, not confidence intervals. Being inside does not rule out a deletion effect; being outside does not isolate the effect of the omitted chain because the training set shrank from 19 to 18. The 19 deletions share seeds and most of their data, so they are highly dependent. Counts outside are not tests of statistical significance.
+
 \section{Robustness and interpretation}\label{robust}
-\subsection{Comparing targets without changing the chains}
-To describe sensitivity to the mix of test chains, we drew 20,000 equal-size resamples of chain IDs with replacement (NumPy seed 20261222). We used the same indices for all observables and both methods and held the fits fixed. On the original 12 test chains the middle 95\% of mean gains over W1 at 1~ns spanned $[-0.156,+0.372]$\% for C, $[+0.163,+0.887]$\% for P and $[+0.622,+1.148]$\% for Q. For the paired difference Q minus C, the corresponding spread was $[+0.631,+0.921]$ percentage points, compared with $[-0.229,+0.321]$ across the rotating 37. These summaries omit retraining and are not population confidence intervals. After refitting, the mean gain over W1 stayed positive in all 19 deletions for P, 18 for Q and only 7 for C (Figure~\ref{fig:inf}).
 
-\mt{tab:controls}{Horizon, origin spacing and predictor controls on the 100 ps grid}
-{\ttab\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}\toprule
-&&\multicolumn{3}{c}{Joint MLP, all origins}&\multicolumn{3}{c}{1 ns controls}\\\cmidrule(lr){3-5}\cmidrule(l){6-8}
-Panel & Target & 0.1 ns & 1 ns & 5 ns & Sparse & Single & Affine\\\midrule
-\tableinput tables/controls.tex \bottomrule
-\end{tabular*}\par}
-\fnote{Mean gain (\%) over W1. Sparse scores the same joint predictions at every 101st origin (nine per replica). Single trains only for 1~ns. Affine fits an intercept and unrestricted linear combinations of all eight deviation vectors per output by smoothed absolute loss. The first Q affine gain is about $2\times10^{-6}$\%, rounded here to zero.}
-
-All three targets favored the joint MLP on average at 0.1~ns and W1 at 5~ns in both summaries. The result at 1~ns depended on the control (Table~\ref{tab:controls}). For P the 12-chain gain dropped from $+0.552$\% to $+0.210$\% under single-horizon training. For C and Q it did not drop. The affine control did not reproduce the joint network's gains, but the network and affine model also differ in regularization, training and model selection. A purely nonlinear contribution is not identified.
-
-\subsection{A bounded target does not imply bounded predictions}
-In the rotating analysis, \cid{} was itself tested once using a different fit. The unconstrained MLP produced 1,102 out-of-range Q predictions among 99,789 at 1~ns, all on this chain. None came from the original 12 test chains. The corresponding counts across the 37 chains were 1,125 at 0.1~ns and 961 at 5~ns. W1 is bounded by construction.
-
-As post hoc diagnostics, clipping both predictions to $[0,1]$ changed the rotating 1~ns gain from $+0.334$\% to $+0.490$\%. Clipping and rounding both to the nearest feasible multiple of the reciprocal contact count gave $+0.125$\%. Excluding this chain only from scoring gave $+0.299$\% at 1~ns and $-0.075$\% at 5~ns, compared with $-0.759$\% at 5~ns when retained. These operations answer a different question from retraining. We retain all chains and unmodified predictions in the designated analyses.
-
-\subsection{Implications for benchmarking}
-A comparison against a short mean mixes the value of a longer history with the value of a learned map. Comparing W2 with W1 then isolates the effect of switching the smoother's loss, not the effect of replacing one architecture with another. Even this control leaves differences in channel mixing, horizon sharing, optimization and capacity. Matching losses is a design principle, not a guarantee that W1 will outperform W2 on new chains.
-
-The practical reporting sequence is therefore to specify the observable and time grid, give persistence and a fixed mean, fit a multiwindow smoother to the evaluation loss, and report the remaining difference in physical units as well as within-chain percentages. When targets have heterogeneous ranges or denominators, test whether the conclusion survives changes to the training sample. A large win count or a narrow fixed-fit resampling spread cannot substitute for that check.
+Resampling tests sensitivity to which cases were scored; switching seeds tests variability on fixed training data. Neither substitutes for refits on a changed training set. Conversely, deletions that all shift the gain in one direction need not fall outside the seed range, as Q against W2 illustrates. Other checks are in SI Section S4.
 
 \newpage
-\section{Limitations and conclusion}
-The primary estimate describes selected annotated ATLAS chains and one network family. Reweighting by component tests whether large groups drive the mean; it does not make the 27 wins independent or remove topology overlap in the external sample. No threshold connects a sub-milliangstrom reduction in error to a downstream scientific decision. We find neither evidence of practical equivalence nor a basis for general neural superiority.
+\section{Limitations}
+The primary estimate describes selected annotated ATLAS chains and this class of nine-scale MLPs, not neural networks in general. Component resampling does not make the wins independent or remove topology overlap in the external sample. No threshold connects a sub-milliangstrom reduction in error to a downstream decision, and we did not test practical equivalence. The locked results have now been seen; model changes evaluated on these 30 chains would be post hoc, not a fresh locked test.
 
-The three paired targets differ in dimension, smoothness and support. The C and P outputs are distances; Q is a fraction whose resolution depends on the chain. As a descriptive check, the median within-chain 1~ns lag correlations, averaged first over channels and replicas, were 0.533, 0.296 and 0.473 for C, P and Q, respectively. A difference in gain is not a controlled effect of changing only the physical interpretation of the observable. The 37-chain screen also favored short, annotated chains and did not compare their sequences against mdCATH.
+Training minimizes absolute error pooled across observations for the MLP and a smooth approximation for W1. The reported gain instead averages within-chain ratios, so the same absolute error reduction contributes more on a chain with lower reference MAE. Overlapping training samples, observable-specific scales and the reduction in training size also limit what the deletion analysis can establish (SI Sections S3--S4).
 
-On the locked test, replacing a 12-frame mean with a loss-matched multiwindow reference reduced the apparent advantage from 7.33\% to 0.33\%. In external data, the reference loss changed the sign at 5~ns. In a separate contact task, a unanimous result across test chains failed under a single training deletion. Together these findings support evaluating both the comparator and the stability of its fit before assigning a forecast gain to a model architecture.
+\section{Conclusion}
+For the same forecasts on the locked chains, the apparent gain was 7.33\% against a 12-frame mean and 0.328\% against a loss-matched fitted average. At 5~ns on mdCATH the ranking reversed when we switched to the absolute-loss average. In the separate contact task, omitting one training chain reversed all MLP wins against that average. In the L4 check, the MLP gain after this deletion fell below the observed seed range against W1 but stayed inside it against W2. We recommend fitting an average to the same windows and loss as the model, reporting gains chain by chain alongside absolute errors, and showing how scores vary with training seeds. These controls test what a forecast adds beyond smoothing; they do not imply a general advantage for neural networks.
 
-\appendix
-\section{Historical evidence and the complete method comparison}\label{hist}
-\subsection{How the prospective comparison arose}
-The earlier study used eight pilot entries and 24 hand-selected entries. Its original prespecified contrast compared a small Transformer (T+) with an MLP at 100~ps, training on one trajectory per entry. T+ gained $-1.20$\% (2/24 wins). Against persistence the MLP gained $+11.36$\%, but against Mean12 it gained $+1.13$\%. Removing the absolute level from the trainable inputs yielded gains over Mean12 of $+2.12$\% and $+2.19$\% for the MLP and T+, respectively. With two trajectories for refitting, the full models gained $+2.28$\% and $+2.22$\%; the checkpoint procedure also changed. This was a within-protein task, not the later cross-protein test.
+\section*{Data and Software Availability}\label{availability}
 
-\lead{Window leakage and time order.} In an earlier diagnostic on all 96 trajectories, random interleaving within the second half placed 99.76\% of test targets in training histories. At fixed test starts, ordinary least squares achieved 0.28273~\ang{} versus 0.29694~\ang{} for Mean12. Training instead on first-half windows gave 0.31336~\ang. Buffering contiguous blocks removed direct overlap but still allowed later training data for interior test blocks. These designs also change temporal separation, so the differences are not causal estimates of leakage.
-
-\lead{Historical transfer.} In four groups of eight entries, one group was tested, the next validated and the other two trained. At 1~ns, the absolute-loss MLP gained $+0.373$\% over W2 and $-0.066$\% over W1. Both loss checks were added after seeing earlier scores. Historical MAEs differing by less than $10^{-10}$~\ang{} were treated as ties. This observation motivated the single prospective comparison in Section~\ref{methods}; the original 32 cases are not a second locked sample.
-
-\subsection{Reading the method inventory}\label{fulltable}
-Table~\ref{tab:all} includes the 19 native methods and all nine matched-grid methods. Direct linear regression uses an intercept and all 12 lag positions, parameterized by the current level and the 11 deviations or by deviations alone ($\Delta$). Short MLPs and Transformers use the same representations. T+ uses two pre-normalized attention blocks, two heads, width 16, feed-forward width 41, no dropout and centered position encoding \cite{attention}. The log-width variant replaces the rank encoding of active scales. The raw-history MLP receives the 500 preceding deviations in chronological order (1,500 scalars). The four-scale simplex fits squared error at widths 1, 3, 6 and 12. The single validation-selected width minimizes MAE separately at each horizon, preferring narrower ties.
-
-\newpage
-\mt{tab:all}{Mean per-unit absolute errors for the complete comparison (\ang)}
-{\ttab\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}\toprule
-&&\multicolumn{3}{c}{Locked ATLAS, 30 chains}&\multicolumn{2}{c}{mdCATH, 150 domains}\\\cmidrule(lr){3-5}\cmidrule(l){6-7}
-Method & Code &0.1 ns&1 ns&5 ns&1 ns&5 ns\\\midrule
-\tableinput tables/models.tex \bottomrule
-\end{tabular*}\par}
-\fnote{Bold identifies the primary pair of errors, not the best method. Dashes indicate methods outside the matched-grid protocol. Networks without an explicit loss label use squared error. T+ is a small Transformer, not a molecular generator. Each column compares forecasts at common origins; columns do not define a common cross-dataset difficulty scale.}
-
-\section{Paired-observable protocol and implementation}\label{protocol}
-\lead{Screen.} The frozen ATLAS catalogue and the no-replacement sampling record identified the previous 182 IDs. We traversed eligible candidates in hash order (\texttt{20261222:obs:} and chain ID). We used a deterministic global alignment scoring matches $+2$, mismatches $-1$ and gaps $-2$, breaking ties diagonal, up, left. We rejected at least 30\% identity among paired columns if at least 80\% of each sequence was paired. Among 1,618 retained comparisons meeting coverage, the maximum identity was 29.94\%. This screen differs from MMseqs2. Missing historical annotations limit the exclusions.
-
-\lead{Allocation.} The original roles repeated train, train, train, validation, test, test in ranked order. The two extra rotations tested zero-based positions $\{0,1\}$ and $\{2,3\}$ modulo six, validating on 5 and 1, respectively. The three test sizes were 12, 13 and 12. In each rotation the remaining positions trained the model. The first test predictions were reused, not recomputed, in the rotating summary. All three observables used the same roles, with separate fits.
-
-\lead{Extraction.} The ATLAS analysis archives contained 1,001 frames per replica at 100~ps. We retained 100 through 99,900~ps (999 frames), checked consecutive C$\alpha$ distances between 2.4 and 5~\ang{}, and used zero-based origins 50--948. For P, ties in proximity to 8~\ang{} after rounding to ten decimals were resolved by residue indices. Q was multiplied by ten for fitting and returned to fraction units for scoring. The flattened MLP input starts with four zero vectors, followed by eight active scales. The earlier nine-scale MLP achieves the same order by moving the last, zero-valued slot ahead of the other eleven before flattening.
-
-\lead{Optimization audit.} The largest W1 certificate across the three paired-observable splits was $1.30\times10^{-6}$ in fitting units. Two subsequent Q deletion fits initially missed the $3\times10^{-6}$ bound. Before scoring the deletions, we tightened the solver stopping tolerance from $10^{-14}$ to $10^{-15}$ for those fits only. Both passed the unchanged bound ($1.36\times10^{-6}$ and $1.33\times10^{-6}$). We did not relax the acceptance criterion or change the model grid.
-
-\newpage
-\section{Checks on the saved scores and source trajectories}\label{checks}
-We checked two stages of the analysis: the conversion of saved errors into reported comparisons and the extraction of signals from trajectories. We did not retrain any model or generate new predictions on the locked test set.
-
-\subsection{Does the gain depend on how related chains are weighted?}
-The audit report, partition, entry scores and primary row matched the archived SHA-256 digests. We verified that the 150 chains each had one assignment and that none of the 106 recorded components crossed bins. We did not repeat the homology search. The primary comparison used 60 stored MAEs (two methods on 30 chains). Each MAE covers three replicas, with 9,000 origins per replica.
-
-For this \emph{post hoc} check, let $G_c$ be the set of locked chains in component $c$, and $\bar g_c$ their mean gain from Eq.~\eqref{gain}. Equal weighting of components gives $\sum_c \bar g_c/21$ instead of $\sum_c |G_c|\bar g_c/30$. Separately, we removed each component's test scores in turn and averaged the remaining \emph{chains} equally. The fitted predictors stayed fixed in both calculations.
-
-\mt{tab:comp}{Sensitivity of the 1 ns comparison of \mc{} with W1 to the unit of analysis}
-{\ttab\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}\toprule
-Calculation & Unit receiving equal weight & Mean gain (\%)\\\midrule
-Prespecified & 30 chains & $+0.3276$\\
-Reweighted & 21 component means & $+0.3190$\\
-Omit one component & Remaining chains, 21 omissions & $+0.2971$ to $+0.3575$\\\bottomrule
-\end{tabular*}\par}
-\fnote{Positive values favor the network. The last row reports the smallest and largest means, not an interval for a population parameter. The groups share fitted models.}
-
-Seventeen components contained one chain each, two contained two chains each, and the others contained three and six. Mean gains were positive in 19 components and negative in two. Omitting the largest component left a mean gain of $+0.3210$\% on 24 chains. No single component accounted for the direction of the primary result (Table~\ref{tab:comp}).
-
-\lead{Table reconstruction.} We recomputed the MAE comparisons using decimal arithmetic on the 17,388 stored rows and, separately, 1,824 historical score rows. For mdCATH we averaged each domain's errors over fits before taking a ratio. All counts matched across 959 distinct summary rows. No absolute difference exceeded $2.03\times10^{-14}$ in the reported units (\ang{} or percentage points). The primary CSV repeats one of these rows. This verifies aggregation, not the predictions underlying the saved errors.
-
-\subsection{A second reader for the additional 37 chains}
-We downloaded the public ATLAS archives again. All 37 starting PDB files and 111 XTC files matched the recorded digests. We read them with MDTraj 1.11.2 \cite{mdtraj}, independently of the original decoder. Atom counts, C$\alpha$ indices and all 1,001 timestamps (0 to 100,000~ps in 100~ps steps) agreed for each replica. We checked all 110,889 retained frames, reselected the three disjoint pairs and verified the starting contact count on each chain.
-
-We converted MDTraj's single-precision coordinates $x$ (nm) to double precision before calculating $10x$ in \ang{}. Separately, we recovered the \href{https://manual.gromacs.org/current/reference-manual/file-formats.html\#xtc}{XTC grid}. For each coordinate we used $k=\mathrm{round}(px)$ and $10k/p$ in \ang{}, with $p$ from the frame header. For all retained C$\alpha$ coordinates, $px$ lay within 0.0035 of an integer. This reproduces the original decoder's precision convention.
-
-\mt{tab:readout}{Differences from the archived signals on 110,889 retained frames}
-{\ttab\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
-Coordinate treatment & Max. $|\Delta C|$ (\ang) & Max. $|\Delta P|$ (\ang) & Max. $|\Delta Q|$ & Frames with a count change\\\midrule
-Direct conversion & $2.96\times10^{-6}$ & $6.63\times10^{-6}$ & $8.06\times10^{-3}$ & 4\\
-Recovered XTC grid & $7.64\times10^{-14}$ & 0 & $1.11\times10^{-16}$ & 0\\
-Integer cutoff on grid & --- & --- & $1.11\times10^{-16}$ & 0\\\bottomrule
-\end{tabular*}\par}
-\fnote{C and P are distances; Q is a fraction. Maxima span all frames and channels. Every file used $p=5{,}000$ per nm (grid spacing 0.002~\ang). The last row uses $25\sum_{j=1}^3(\Delta k_j)^2\leq 16p^2$ for contacts only.}
-
-Direct conversion added one contact in three frames and lost one in a fourth (Table~\ref{tab:readout}). On the recovered grid, all 21,119,859 decisions agreed with the integer test; none fell exactly at 8~\ang{}. The counts matched the archive in every frame. We retained all original signals and scores. We did not test the effect of a different cutoff on forecasts.
-
-\newpage
-\section{Data and code availability}\label{availability}
 \lead{Simulation data.} All trajectories used for model development, the primary comparison and the study of 37 additional chains came from \href{https://www.dsimb.inserm.fr/ATLAS/download.html}{ATLAS} (18 November 2024 release) \cite{atlas}. We selected, truncated, projected and, where indicated, downsampled the trajectories under \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}. Only the external evaluation used \href{https://huggingface.co/datasets/compsciencelab/mdCATH/tree/5e3ed8aec62b689e01751db16275fdcdbc39e47f}{mdCATH} \cite{mdcath}: we selected, truncated and projected 320~K trajectories for 150 domains under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Neither data license applies to the code or manuscript.
 
 \lead{Provenance.} The historical revision is \texttt{415d07f}. The ATLAS protocol (\href{https://github.com/jinsixiong9-coder/beat-the-moving-average-first/blob/e1cd3b59422f1a96455c9929e668c8a0b70f5329/v2/PROTOCOL.md}{\texttt{e1cd3b5}}) preceded sampling. The locked assessment ran once on an NVIDIA L4 on 21 December 2026 (\texttt{6f2ca31}). We checked the tables at \href{https://github.com/jinsixiong9-coder/beat-the-moving-average-first/tree/9168826613190387605e8a0fcd454a2b951a649f/v2}{\texttt{9168826}} against saved scores without repeating inference.
 
-\lead{Computing and verification.} The paired-observable and deletion analyses ran in Google Colab on 22 December 2026 (A100-SXM4-40GB, Python 3.13.18, PyTorch 2.14.1, CUDA 13.0). Separate code checked 5,550 scores and 564 summary rows from saved signals and fits (score discrepancy $<1.59\times10^{-13}$), and 2,052 deletion MAEs ($<2.6\times10^{-15}$). The checks in Appendix~\ref{checks} used MDTraj locally and a separate Colab L4 session, without refitting.
+\lead{Computing and verification.} The paired-observable and deletion analyses ran in Google Colab on 22 December 2026 (Python 3.13.18, PyTorch 2.14.1, CUDA 13.0). The recorded session used an A100-SXM4-40GB; the GPU was not logged for each fit, and L4 GPUs were also used during the project. The post hoc seed and deletion refits ran on NVIDIA L4 (Python 3.13.18, PyTorch 2.14.1+cu130, CUDA 13.0, NumPy 2.4.6, SciPy 1.16.3, Numba 0.64.0, Requests 2.34.2). The post hoc locked check rescored saved forecasts on CPU without new inference. Separate code checked 5,550 scores and 564 summary rows from saved signals and fits (score discrepancy $<1.59\times10^{-13}$), and 2,052 deletion MAEs ($<2.6\times10^{-15}$). The independent trajectory and score checks used MDTraj locally and a separate Colab L4 session, without refitting (SI Section S5).
 
-\lead{Code.} The analysis code is publicly available on GitHub. A \href{https://github.com/jinsixiong9-coder/beat-the-moving-average-first/tree/b36a2b8de20c7142ed2e6f01ff8de48c35a93ea4/revision}{separate snapshot} (\texttt{b36a2b8}) contains the scripts for the 37-chain study, training deletions, supplementary checks, tables and figures. The \href{https://github.com/jinsixiong9-coder/beat-the-moving-average-first/blob/4a892e74597914980af444e358df6805d1e08d87/LICENSE}{MIT License} covers the author's original code but not the manuscript, figures, data, scores or model weights.
+\lead{Code.} The \href{https://github.com/jinsixiong9-coder/beat-the-moving-average-first}{analysis code} and \href{https://github.com/jinsixiong9-coder/beat-the-moving-average-first/tree/9168826613190387605e8a0fcd454a2b951a649f/v2/results}{aggregate benchmark results} are public. A \href{https://github.com/jinsixiong9-coder/beat-the-moving-average-first/tree/b36a2b8de20c7142ed2e6f01ff8de48c35a93ea4/revision}{separate snapshot} (\texttt{b36a2b8}) contains the scripts for the 37-chain study, training deletions, supplementary checks, tables and figures. The \href{https://github.com/jinsixiong9-coder/beat-the-moving-average-first/blob/4a892e74597914980af444e358df6805d1e08d87/LICENSE}{MIT License} covers the author's original code but not the manuscript, figures, data, scores or model weights. The \href{https://github.com/jinsixiong9-coder/beat-the-moving-average-first/tree/9fa47031ac7436ab9e111b0975ca2611f3f015f3/revision/posthoc}{post hoc scripts, aggregate results and run receipts} include the fixed-fit bootstrap.
 
-{\small\sffamily\url{https://github.com/jinsixiong9-coder/beat-the-moving-average-first}\par}
+\lead{Archived records.} Entry-level scores, the original partition and audit records, saved forecasts, and fitted weights are not part of the public code release. A private score-level bundle can reproduce the primary row and the bootstrap interval; the aggregate tables alone cannot. The public ATLAS and mdCATH distributions, rather than these archives, are the sources of the trajectories.
 
-\lead{Archived records.} The author's private archive contains entry-level scores, the partition, the audit receipt and the extension's plan, amendment, signals and fits. It excludes raw trajectories and the original per-origin forecasts. The code alone cannot reproduce the checks that require these records.
+\newpage
+\section*{Supporting Information}
+Historical benchmark and complete method comparison; paired-observable protocol and results; original training deletions and L4 comparison details; robustness checks and trajectory-readout verification (PDF)
 
 \input{declarations.tex}
 

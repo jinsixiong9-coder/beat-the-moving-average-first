@@ -1,36 +1,35 @@
-Beat the Moving Average First | author statements and verification | 22 December 2026
+Beat the Moving Average First: Benchmarking Protein Distance and Contact Forecasts
+Research article and Supporting Information | 22 December 2026
 
-Unpack the full archive without renaming its folders. In this directory run:
+Keep the paper directory intact. Build the two PDFs separately from here:
 
-pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+for doc in main supporting; do
+  for pass in 1 2 3; do
+    pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error "$doc.tex" || exit 1
+  done
+done
 
-Three passes stabilize references. main.bbl is the manually curated bibliography;
-no BibTeX, Python, GPU or external figures are needed. Use a current TeX Live
-installation including lmodern, psnfss (Times/Helvetica), hyperref, amsmath,
-graphicx, booktabs, xcolor, geometry and glyphtounicode. The included tables
-are editable TeX; the figures are self-contained vector PDFs.
+Three passes stabilize cross-references. The 9-page article (main.tex) and
+7-page Supporting Information (supporting.tex; Sections S1-S5) share preamble.tex.
+Each reads its own manually curated .bbl. No BibTeX, Python, GPU or data download
+is needed. Use TeX Live with lmodern, psnfss (Times/Helvetica), hyperref, amsmath,
+graphicx, booktabs, xcolor, geometry and glyphtounicode. Figures are vector PDFs.
 
-The sole author and correspondence address appear on page 1. The end matter in
-main.tex records data and code availability, including the exact GitHub snapshot
-for the added scripts. declarations.tex contains the CRediT, funding, competing
-interest and generative AI statements. The model identifier is set in main.tex
-and is scoped to this manuscript revision. Page and appendix references in the
-AI statement update automatically when the manuscript is recompiled.
+The main text includes Data and Software Availability, a description of the
+separate SI file, and declarations.tex. Methods and Acknowledgments describe
+AI assistance. The model identifier in preamble.tex refers to the earlier
+revision. The SI has its own numbering, figures, tables and bibliography.
 
-The code snapshot for the added analyses is:
+The earlier scripts, protocol and verification code are at:
 https://github.com/jinsixiong9-coder/beat-the-moving-average-first/tree/b36a2b8de20c7142ed2e6f01ff8de48c35a93ea4/revision
+Post hoc scripts, summary tables and receipts are at:
+https://github.com/jinsixiong9-coder/beat-the-moving-average-first/tree/9fa47031ac7436ab9e111b0975ca2611f3f015f3/revision/posthoc
 
-The analysis code is publicly available on GitHub:
-https://github.com/jinsixiong9-coder/beat-the-moving-average-first
-The code snapshot does not include the private audit records or entry-level
-scores. Appendix D distinguishes the public code from the archived records.
-
-The data, tables and graphics are unchanged from the verified edition. Tables 10
-and 11 in Appendix C were constructed from the verification records rather than
-by tables.py. The separate Verified Evidence archive is for private author review;
-it is not part of this source package.
+Table 6 uses only the L4 comparisons in revision/posthoc/results/L4/ranges.csv.
+The earlier deletion analysis is in SI Section S3. Tables S5 and S6 come from
+the independent verification records. The private score, prediction, model and
+audit archives are not part of the public source. In particular, a public
+summary cannot reproduce the fixed-fit interval without the private scores.
 
 Software license
 The MIT License covers Aaron Wu's original software in the GitHub repository,

@@ -1,12 +1,16 @@
-\begin{thebibliography}{18}
+\begin{thebibliography}{19}
 \setlength{\itemsep}{1.7pt}\setlength{\parskip}{0pt}
 \bibitem{gpcr} J. M. L\'opez-Correa, C. K\"onig and A. Vellido. GPCR molecular dynamics forecasting using recurrent neural networks. \emph{Sci. Rep.} 13, 20995 (2023). \doi{10.1038/s41598-023-48346-4}. Correction: \doi{10.1038/s41598-024-60566-w}.
 \bibitem{torsion} L. Albrizzi, G. Gayoso, J. Colbes, et al. Analyzing peptide torsional dynamics: an angular-displacement PCA pipeline for short-horizon prediction from molecular dynamics. \emph{J. Phys. Chem. A} 130, 3665--3679 (2026). \doi{10.1021/acs.jpca.5c07760}.
 \bibitem{pfcg} L. F. Christians, A. Wojnar and A. J. Pak. Probabilistic forecasting for coarse-grained molecular dynamics. \emph{J. Chem. Theory Comput.} 22, 4231--4246 (2026). \doi{10.1021/acs.jctc.5c02131}.
 \bibitem{mdgen} B. Jing, H. St\"ark, T. Jaakkola and B. Berger. Generative modeling of molecular dynamics trajectories. \emph{Adv. Neural Inf. Process. Syst.} 37 (2024). \doi{10.52202/079017-1282}.
 \bibitem{alphaflow} B. Jing, B. Berger and T. Jaakkola. AlphaFold meets flow matching for generating protein ensembles. \emph{Proc. Mach. Learn. Res.} 235, 22277--22303 (2024). \href{https://proceedings.mlr.press/v235/jing24a.html}{Proceedings record}.
+\bibitem{confrover} Y. Shen, L. Wang, H. Yuan, Y. Wang, B. Yang and Q. Gu. Simultaneous modeling of protein conformation and dynamics via autoregression. \emph{Adv. Neural Inf. Process. Syst.} 38, 109782--109822 (NeurIPS 2025). \doi{10.52202/085713-3666}.
+\bibitem{cast} F. L. Thiemann, T. Resch\"utzegger, M. Esposito, T. Taddese, J. D. Olarte-Plata and F. Martelli. Force-free molecular dynamics through autoregressive equivariant networks. \emph{Nat. Mach. Intell.} 8, 764--776 (2026). \doi{10.1038/s42256-026-01227-7}.
 \bibitem{msm} J.-H. Prinz, H. Wu, M. Sarich, et al. Markov models of molecular kinetics: generation and validation. \emph{J. Chem. Phys.} 134, 174105 (2011). \doi{10.1063/1.3565032}.
+\bibitem{m3} S. Makridakis, E. Spiliotis and V. Assimakopoulos. Statistical and machine learning forecasting methods: Concerns and ways forward. \emph{PLoS ONE} 13, e0194889 (2018). \doi{10.1371/journal.pone.0194889}.
 \bibitem{zeng} A. Zeng, M. Chen, L. Zhang and Q. Xu. Are Transformers effective for time series forecasting? \emph{Proc. AAAI Conf. Artif. Intell.} 37, 11121--11128 (2023). \doi{10.1609/aaai.v37i9.26317}.
+\bibitem{sparse} S. Lin, W. Lin, W. Wu, H. Chen and J. Yang. SparseTSF: Modeling long-term time series forecasting with 1k parameters. \emph{Proc. Mach. Learn. Res.} 235, 30211--30226 (2024). \href{https://proceedings.mlr.press/v235/lin24n.html}{Proceedings record}.
 \bibitem{pitfalls} H. Hewamalage, K. Ackermann and C. Bergmeir. Forecast evaluation for data scientists: common pitfalls and best practices. \emph{Data Min. Knowl. Discov.} 37, 788--832 (2023). \doi{10.1007/s10618-022-00894-5}.
 \bibitem{gnu} T. Gneiting. Making and evaluating point forecasts. \emph{J. Am. Stat. Assoc.} 106, 746--762 (2011). \doi{10.1198/jasa.2011.r10138}.
 \bibitem{weber} L. M. Weber, W. Saelens, R. Cannoodt, et al. Essential guidelines for computational method benchmarking. \emph{Genome Biol.} 20, 125 (2019). \doi{10.1186/s13059-019-1738-8}.
@@ -15,7 +19,4 @@
 \bibitem{blocking} H. Flyvbjerg and H. G. Petersen. Error estimates on averages of correlated data. \emph{J. Chem. Phys.} 91, 461--466 (1989). \doi{10.1063/1.457480}.
 \bibitem{bengio} Y. Bengio and Y. Grandvalet. No unbiased estimator of the variance of K-fold cross-validation. \emph{J. Mach. Learn. Res.} 5, 1089--1105 (2004). \href{https://www.jmlr.org/papers/v5/grandvalet04a.html}{Journal record}.
 \bibitem{mdcath} A. Mirarchi, T. Giorgino and G. De Fabritiis. mdCATH: a large-scale MD dataset for data-driven computational biophysics. \emph{Sci. Data} 11, 1299 (2024). \doi{10.1038/s41597-024-04140-z}.
-\bibitem{best} R. B. Best, G. Hummer and W. A. Eaton. Native contacts determine protein folding mechanisms in atomistic simulations. \emph{Proc. Natl. Acad. Sci. USA} 110, 17874--17879 (2013). \doi{10.1073/pnas.1311599110}.
-\bibitem{attention} A. Vaswani, N. Shazeer, N. Parmar, et al. Attention is all you need. \emph{Adv. Neural Inf. Process. Syst.} 30 (2017). \href{https://arxiv.org/abs/1706.03762}{arXiv:1706.03762}.
-\bibitem{mdtraj} R. T. McGibbon, K. A. Beauchamp, M. P. Harrigan, et al. MDTraj: A modern open library for the analysis of molecular dynamics trajectories. \emph{Biophys. J.} 109, 1528--1532 (2015). \doi{10.1016/j.bpj.2015.08.015}.
 \end{thebibliography}

@@ -1,0 +1,48 @@
+\newcommand{\DoNotLoadEpstopdf}{} % Vector PDFs only.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,lmodern}
+\renewcommand{\rmdefault}{ptm}
+\usepackage[scaled=.90]{helvet}
+\usepackage[a4paper,left=22mm,right=22mm,top=22mm,bottom=22mm,headheight=14pt,headsep=15pt,footskip=26pt]{geometry}
+\usepackage{graphicx,booktabs,xcolor}
+\definecolor{ink}{HTML}{142E40}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{faint}{HTML}{526A79}
+\definecolor{line}{HTML}{ADC3C6}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Aaron Wu},pdftitle={Beat the Moving Average First: Benchmarking Protein Distance and Contact Forecasts},pdfsubject={Cross-protein evaluation of point forecasts for molecular dynamics observables}]{hyperref}
+\urlstyle{same}
+\input{glyphtounicode}\pdfgentounicode=1
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus .8pt minus .4pt}
+\linespread{1.075}\setlength{\emergencystretch}{1.5em}\raggedbottom
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-11pt plus -1pt minus -1pt}{4pt}{\sffamily\bfseries\fontsize{15}{17}\selectfont\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-8pt plus -1pt minus -1pt}{2pt}{\sffamily\bfseries\fontsize{12}{14}\selectfont\color{ink}}}
+\def\@seccntformat#1{\textcolor{teal}{\csname the#1\endcsname}\hspace{.65em}}
+\def\ps@note{\def\@oddhead{\vbox{\hbox to \textwidth{\sffamily\footnotesize\color{faint}AARON WU\hfill BEAT THE MOVING AVERAGE FIRST}\vskip5pt\color{line}\hrule height.55pt}}\let\@evenhead\@oddhead\def\@oddfoot{\hfill\sffamily\small\color{faint}\thepage\hfill}\let\@evenfoot\@oddfoot}
+\def\ps@first{\ps@note\let\@oddhead\@empty\let\@evenhead\@empty}
+\let\tableinput\@@input
+\makeatother
+\pagestyle{note}
+\newcommand{\lead}[1]{\textbf{\textcolor{ink}{#1}}}
+\newcommand{\mt}[2]{\par\vspace{4pt}\refstepcounter{table}\label{#1}{\sffamily\bfseries\color{ink}\textcolor{teal}{Table \thetable.}\enspace #2}\par\nobreak\vspace{-2pt}}
+\newcommand{\fnote}[1]{\par\nobreak\vspace{-2pt}{\fontsize{9.6}{11.5}\selectfont\color{faint}#1\par}}
+\newcommand{\fc}[2]{\refstepcounter{figure}\label{#1}\par\nobreak\vspace{-4pt}{\small\textcolor{teal}{\sffamily\bfseries Figure \thefigure.}\enspace #2\par}}
+\newcommand{\val}[1]{\ensuremath{#1}}
+\newcommand{\ang}{\mbox{\AA}}
+\newcommand{\ttab}{\fontsize{9.5}{11.4}\selectfont\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3pt}}
+\newcommand{\rhead}[1]{\multicolumn{1}{r}{#1}}
+\newcommand{\cgroup}[2]{\multicolumn{#1}{@{}l}{\itshape\color{teal}#2}}
+\newcommand{\nine}{\mathrm{W}_{2}}
+\newcommand{\lad}{\mathrm{W}_{1}}
+\newcommand{\graphic}[1]{\par\vspace{6pt}\noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par\vspace{4pt}}
+\newcommand{\cid}{\texttt{2wqi\_D}}
+\newcommand{\mc}{M$_9$}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+% Model identifier recorded for the earlier revision; not a model used for forecasting.
+\newcommand{\codexmodel}{\texttt{gpt-6.3-astra}}
+\newcommand{\plotcredit}{The plot uses saved results and Python code developed with OpenAI Codex.}
