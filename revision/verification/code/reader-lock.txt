@@ -1,0 +1,5 @@
+mdtraj==1.11.2
+numpy==2.5.5
+packaging==26.4
+pyparsing==3.3.4
+scipy==1.18.1

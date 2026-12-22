@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite this private research software and acknowledge the original data sources listed in DATASETS.md."
+title: "Beat the Moving Average First: Evaluation Pitfalls in Forecasting Protein Distances from Molecular Dynamics"
+authors:
+  - family-names: Wu
+    given-names: Aaron
+type: software
+version: "2.0.0-dev"
+repository-code: "https://github.com/jinsixiong9-coder/beat-the-moving-average-first"
+preferred-citation:
+  type: unpublished
+  title: "Beat the Moving Average First: Evaluation Pitfalls in Forecasting Protein Distances from Molecular Dynamics"
+  authors:
+    - family-names: Wu
+      given-names: Aaron
+  year: 2026

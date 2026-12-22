@@ -1,0 +1,22 @@
+{
+  "root": "/content/drive/MyDrive/beat-ma-v2",
+  "protocol": "e1cd3b59422f1a96455c9929e668c8a0b70f5329",
+  "legacy": "415d07f89dee850298e02d73b5b9186596d70b53",
+  "branch": "v2-jcim",
+  "seed": 20261221,
+  "n": 150,
+  "minimum_residues": 45,
+  "atlas_catalog": "https://www.dsimb.inserm.fr/ATLAS/data/download/distributions/2024_11_18_ATLAS_info.tsv",
+  "atlas_protein": "https://www.dsimb.inserm.fr/ATLAS/api/ATLAS/protein/",
+  "mdcath_repo": "compsciencelab/mdCATH",
+  "public": {
+    "mdgen": "81482a403b91c5a8437046da1d8d321ba97089cc",
+    "alphaflow": "0408d7c89dac444a43a9089d7427ce470b0a5e67"
+  },
+  "train_seeds": [11, 29, 47],
+  "rates": [0.001, 0.003],
+  "epochs": [3, 6, 12],
+  "batch": 1024,
+  "native": {"ps": [100, 1000, 5000], "stride": 10, "step_ps": 10, "widths": [1, 3, 6, 12, 24, 50, 100, 200, 501]},
+  "coarse": {"ps": [1000, 5000], "stride": 1, "step_ps": 1000, "spans_ns": [0, 1, 2, 3, 5, 8, 11, 16, 24]}
+}

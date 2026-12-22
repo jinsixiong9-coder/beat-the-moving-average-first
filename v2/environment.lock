@@ -1,0 +1,27 @@
+# Google Colab image observed for preflight, Python 3.13.18, linux x86_64.
+# Linux 6.6.159+, glibc 2.39, NVIDIA driver 580.82.07. Full pip-list SHA-256:
+# b15def7b3cbf76b647637ac27bdca27cd98d0ea3e0fba9ba1d21c4855d9aee12
+# NVIDIA L4, PyTorch build 2.14.1+cu130 (CUDA 13.0); retain Colab's image-provided
+# CUDA and PyTorch wheels. Do not install a CPU torch wheel. Pin/verify the image
+# in Colab; successful-run logs hash the complete pip list, not just this subset.
+# Debian: mmseqs2=15-6f452+ds-2. See README.md for provisioning.
+# Runtime-provided: google-colab==1.0.0, torch==2.14.1+cu130.
+numpy==2.4.6
+scipy==1.16.3
+mdtraj==1.11.2
+h5py==3.14.0
+requests==2.34.2
+matplotlib==3.10.0
+packaging==26.4
+pyparsing==3.3.4
+pillow==13.0.0
+certifi==2026.11.20
+urllib3==2.8.1
+idna==3.22
+charset-normalizer==3.4.9
+kiwisolver==1.5.1
+cycler==0.12.1
+fonttools==4.69.1
+contourpy==1.4.0
+python-dateutil==2.9.0.post0
+six==1.17.0
