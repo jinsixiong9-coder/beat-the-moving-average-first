@@ -1,0 +1,2 @@
+# Preserve the exact source bytes hashed in SHA256SUMS, including on Windows.
+* -text
